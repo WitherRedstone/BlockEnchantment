@@ -77,14 +77,21 @@ public final class BEBlockEvents {
     @SubscribeEvent
     public static void onBlockDrops(BlockDropsEvent event) {
         ServerLevel level = event.getLevel();
+        BlockPos pos = event.getPos();
         BlockEnchantmentData data = BlockEnchantmentData.get(level);
-        BlockEnchantmentData.Entry entry = data.get(level, event.getPos());
+        BlockEnchantmentData.Entry entry = data.peek(pos);
         if (entry == null) {
             return;
         }
+        BlockState state = event.getState();
+        if (entry.block() != state.getBlock()) {
+            data.remove(level, pos);
+            return;
+        }
         ItemStack tool = event.getTool();
-        if (!tool.isEmpty() && BEEnchantmentHelper.has(tool, Enchantments.SILK_TOUCH)) {
-            BlockState state = event.getState();
+        boolean preserve = BEEnchantmentHelper.has(entry.enchantments(), Enchantments.SILK_TOUCH)
+                || (!tool.isEmpty() && BEEnchantmentHelper.has(tool, Enchantments.SILK_TOUCH));
+        if (preserve) {
             ItemStack dropped = new ItemStack(state.getBlock());
             if (!dropped.isEmpty()) {
                 ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(
@@ -97,12 +104,13 @@ public final class BEBlockEvents {
                     dropped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
                 }
                 List<ItemEntity> drops = event.getDrops();
-                drops.removeIf(entity -> entity.getItem().getItem() == state.getBlock().asItem());
-                BlockPos pos = event.getPos();
+                // 精准采集只掉方块本身：清空原版替身掉落（如石头掉圆石）及其他副产物
+                drops.clear();
                 drops.add(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, dropped));
+                event.setDroppedExperience(0);
             }
         }
-        data.remove(level, event.getPos());
+        data.remove(level, pos);
     }
 
     @SubscribeEvent

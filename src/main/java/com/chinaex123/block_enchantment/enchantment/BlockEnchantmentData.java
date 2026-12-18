@@ -54,6 +54,10 @@ public final class BlockEnchantmentData extends SavedData {
         return entry;
     }
 
+    public Entry peek(BlockPos pos) {
+        return this.entries.get(pos);
+    }
+
     public void put(ServerLevel level, BlockPos pos, Block block, ItemEnchantments enchantments) {
         if (enchantments.isEmpty()) {
             this.remove(level, pos);
@@ -153,12 +157,7 @@ public final class BlockEnchantmentData extends SavedData {
             blockTag.putInt("y", pos.getY());
             blockTag.putInt("z", pos.getZ());
             blockTag.putString(BLOCK_TAG, BuiltInRegistries.BLOCK.getKey(entry.getValue().block()).toString());
-            CompoundTag enchantmentsTag = new CompoundTag();
-            for (Holder<Enchantment> holder : entry.getValue().enchantments().keySet()) {
-                holder.unwrapKey().ifPresent(key ->
-                        enchantmentsTag.putInt(key.location().toString(), entry.getValue().enchantments().getLevel(holder)));
-            }
-            blockTag.put(ENCHANTMENTS_TAG, enchantmentsTag);
+            blockTag.put(ENCHANTMENTS_TAG, saveEnchantments(entry.getValue().enchantments()));
             blocksTag.put(Long.toString(pos.asLong()), blockTag);
         }
         tag.put(BLOCKS_TAG, blocksTag);
@@ -168,7 +167,6 @@ public final class BlockEnchantmentData extends SavedData {
     public static BlockEnchantmentData load(CompoundTag tag, HolderLookup.Provider registries) {
         BlockEnchantmentData data = new BlockEnchantmentData();
         CompoundTag blocksTag = tag.getCompound(BLOCKS_TAG);
-        HolderLookup.RegistryLookup<Enchantment> enchantmentLookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         for (String key : blocksTag.getAllKeys()) {
             CompoundTag blockTag = blocksTag.getCompound(key);
             BlockPos pos = new BlockPos(blockTag.getInt("x"), blockTag.getInt("y"), blockTag.getInt("z"));
@@ -180,22 +178,35 @@ public final class BlockEnchantmentData extends SavedData {
             if (block == null) {
                 continue;
             }
-            ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-            CompoundTag enchantmentsTag = blockTag.getCompound(ENCHANTMENTS_TAG);
-            for (String id : enchantmentsTag.getAllKeys()) {
-                ResourceLocation enchantmentId = ResourceLocation.tryParse(id);
-                if (enchantmentId == null) {
-                    continue;
-                }
-                enchantmentLookup.get(ResourceKey.create(Registries.ENCHANTMENT, enchantmentId))
-                        .ifPresent(holder -> enchantments.set(holder, enchantmentsTag.getInt(id)));
-            }
-            ItemEnchantments immutable = enchantments.toImmutable();
+            ItemEnchantments immutable = loadEnchantments(registries, blockTag.getCompound(ENCHANTMENTS_TAG));
             if (!immutable.isEmpty()) {
                 data.entries.put(pos, new Entry(block, immutable));
             }
         }
         return data;
+    }
+
+    public static CompoundTag saveEnchantments(ItemEnchantments enchantments) {
+        CompoundTag tag = new CompoundTag();
+        for (Holder<Enchantment> holder : enchantments.keySet()) {
+            holder.unwrapKey().ifPresent(key ->
+                    tag.putInt(key.location().toString(), enchantments.getLevel(holder)));
+        }
+        return tag;
+    }
+
+    public static ItemEnchantments loadEnchantments(HolderLookup.Provider registries, CompoundTag tag) {
+        HolderLookup.RegistryLookup<Enchantment> enchantmentLookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+        for (String id : tag.getAllKeys()) {
+            ResourceLocation enchantmentId = ResourceLocation.tryParse(id);
+            if (enchantmentId == null) {
+                continue;
+            }
+            enchantmentLookup.get(ResourceKey.create(Registries.ENCHANTMENT, enchantmentId))
+                    .ifPresent(holder -> enchantments.set(holder, tag.getInt(id)));
+        }
+        return enchantments.toImmutable();
     }
 
     public record Entry(Block block, ItemEnchantments enchantments) {
