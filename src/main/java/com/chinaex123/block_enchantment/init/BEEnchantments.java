@@ -14,6 +14,14 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> BLAST_WARD = key("blast_ward");
     /** 自明：附魔方块会发出最高等级的光。 */
     ResourceKey<Enchantment> SELFLIGHT = key("selflight");
+    /** 自输出：附魔方块产物自动弹出到相邻容器。 */
+    ResourceKey<Enchantment> AUTO_EJECT = key("auto_eject");
+    /** 节能：附魔方块消耗的燃料或 FE 降低。 */
+    ResourceKey<Enchantment> FRUGAL = key("frugal");
+    /** 昼行：附魔方块在白天运转加速，夜晚效果减弱。 */
+    ResourceKey<Enchantment> DAYSTRIDE = key("daystride");
+    /** 增产：附魔方块产出时有概率额外产出。 */
+    ResourceKey<Enchantment> BOUNTY = key("bounty");
 
     // ==================== 宝藏 ====================
     /** 不毁：附魔方块完全无法被破坏。 */
@@ -22,8 +30,6 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> GLOWLESS = key("glowless");
     /** 穿行：只有玩家可以穿过附魔方块。 */
     ResourceKey<Enchantment> PHASE = key("phase");
-    /** 增产：附魔方块产出时有概率额外产出。 */
-    ResourceKey<Enchantment> BOUNTY = key("bounty");
     /** 富熔炼：附魔方块产出时有概率三倍产出。 */
     ResourceKey<Enchantment> RICH_SMELTING = key("rich_smelting");
 

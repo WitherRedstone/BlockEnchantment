@@ -11,5 +11,9 @@
   "enchantment.block_enchantment.phase": "Phase",
   "enchantment.block_enchantment.bounty": "Bounty",
   "enchantment.block_enchantment.rich_smelting": "Rich Smelting",
-  "enchantment.block_enchantment.selflight": "Selflight"
+  "enchantment.block_enchantment.auto_eject": "Auto Eject",
+  "enchantment.block_enchantment.frugal": "Frugal",
+  "enchantment.block_enchantment.daystride": "Daystride",
+  "enchantment.block_enchantment.selflight": "Selflight",
+  "container.block_enchantment.anvil.too_many_blocks": "Too many blocks: up to 4 can be enchanted"
 }

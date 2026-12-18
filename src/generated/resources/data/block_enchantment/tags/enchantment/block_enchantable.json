@@ -7,6 +7,9 @@
     "block_enchantment:phase",
     "block_enchantment:bounty",
     "block_enchantment:rich_smelting",
+    "block_enchantment:auto_eject",
+    "block_enchantment:frugal",
+    "block_enchantment:daystride",
     "block_enchantment:selflight",
     "minecraft:silk_touch"
   ]

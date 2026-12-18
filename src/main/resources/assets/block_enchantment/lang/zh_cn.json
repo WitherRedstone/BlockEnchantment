@@ -18,6 +18,13 @@
   "enchantment.block_enchantment.bounty.desc": "附魔方块产出时有概率额外产出。",
   "enchantment.block_enchantment.rich_smelting": "富熔炼",
   "enchantment.block_enchantment.rich_smelting.desc": "附魔方块产出时有概率三倍产出。",
+  "enchantment.block_enchantment.auto_eject": "自输出",
+  "enchantment.block_enchantment.auto_eject.desc": "附魔方块产物自动弹出到相邻容器。",
+  "enchantment.block_enchantment.frugal": "节能",
+  "enchantment.block_enchantment.frugal.desc": "附魔方块消耗的燃料或 FE 降低。",
+  "enchantment.block_enchantment.daystride": "昼行",
+  "enchantment.block_enchantment.daystride.desc": "附魔方块在白天加速运转，夜晚效果减弱。",
   "enchantment.block_enchantment.selflight": "自明",
-  "enchantment.block_enchantment.selflight.desc": "附魔方块会发出最高等级的光。"
+  "enchantment.block_enchantment.selflight.desc": "附魔方块会发出最高等级的光。",
+  "container.block_enchantment.anvil.too_many_blocks": "超出数量：最多附魔 4 个方块"
 }

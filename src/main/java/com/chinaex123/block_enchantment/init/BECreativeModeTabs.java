@@ -32,13 +32,16 @@ public interface BECreativeModeTabs {
         addEnchantmentBook(parameters, output, BEEnchantments.INDESTRUCTIBLE);
         addEnchantmentBook(parameters, output, BEEnchantments.GLOWLESS);
         addEnchantmentBook(parameters, output, BEEnchantments.PHASE);
-        addEnchantmentBook(parameters, output, BEEnchantments.BOUNTY);
         addEnchantmentBook(parameters, output, BEEnchantments.RICH_SMELTING);
 
         // ==================== 常见 ====================
         addEnchantmentBook(parameters, output, BEEnchantments.FIREPROOF);
         addEnchantmentBook(parameters, output, BEEnchantments.BLAST_WARD);
         addEnchantmentBook(parameters, output, BEEnchantments.SELFLIGHT);
+        addEnchantmentBook(parameters, output, BEEnchantments.BOUNTY);
+        addEnchantmentBook(parameters, output, BEEnchantments.AUTO_EJECT);
+        addEnchantmentBook(parameters, output, BEEnchantments.FRUGAL);
+        addEnchantmentBook(parameters, output, BEEnchantments.DAYSTRIDE);
     }
 
     private static void addEnchantmentBook(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output, ResourceKey<Enchantment> key) {

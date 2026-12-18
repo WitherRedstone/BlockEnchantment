@@ -32,7 +32,10 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.GLOWLESS)
                 .add(BEEnchantments.PHASE)
                 .add(BEEnchantments.BOUNTY)
-                .add(BEEnchantments.RICH_SMELTING);
+                .add(BEEnchantments.RICH_SMELTING)
+                .add(BEEnchantments.AUTO_EJECT)
+                .add(BEEnchantments.FRUGAL)
+                .add(BEEnchantments.DAYSTRIDE);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
@@ -42,6 +45,9 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.PHASE)
                 .add(BEEnchantments.BOUNTY)
                 .add(BEEnchantments.RICH_SMELTING)
+                .add(BEEnchantments.AUTO_EJECT)
+                .add(BEEnchantments.FRUGAL)
+                .add(BEEnchantments.DAYSTRIDE)
                 .add(BEEnchantments.SELFLIGHT)
                 .add(Enchantments.SILK_TOUCH);
     }

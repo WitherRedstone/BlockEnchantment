@@ -12,12 +12,15 @@
     "AnvilMenuMixin",
     "BlockCollisionsMixin",
     "BlockLightEngineMixin",
-    "LightEngineMixin"
+    "LightEngineMixin",
+    "AbstractFurnaceBlockEntityMixin",
+    "BrewingStandBlockEntityMixin"
   ],
   "client": [
     "client.RenderChunkRegionMixin",
     "client.ClientLevelBlockStateMixin",
-    "client.EntityRenderDispatcherMixin"
+    "client.EntityRenderDispatcherMixin",
+    "client.AnvilScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

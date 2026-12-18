@@ -1,6 +1,6 @@
 package com.chinaex123.block_enchantment.mixin;
 
-import com.chinaex123.block_enchantment.enchantment.BEOutputBonuses;
+import com.chinaex123.block_enchantment.enchantment.BEMachineEffects;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -26,9 +26,9 @@ public abstract class LevelMixin {
                     target = "Lnet/minecraft/world/level/block/entity/TickingBlockEntity;tick()V"
             )
     )
-    private void BE$tickWithOutputBonus(TickingBlockEntity ticker, Operation<Void> original) {
+    private void BE$tickWithMachineEnchantments(TickingBlockEntity ticker, Operation<Void> original) {
         if ((Object) this instanceof ServerLevel level) {
-            BEOutputBonuses.tickWithBonus(level, ticker.getPos(), () -> original.call(ticker));
+            BEMachineEffects.tickWithEnchantments(level, ticker.getPos(), () -> original.call(ticker));
         } else {
             original.call(ticker);
         }

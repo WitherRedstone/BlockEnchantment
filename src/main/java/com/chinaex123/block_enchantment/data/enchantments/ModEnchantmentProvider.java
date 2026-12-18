@@ -26,19 +26,24 @@ public final class ModEnchantmentProvider {
                 coloredDescription(BEEnchantments.GLOWLESS, 0xFFAA00)));
         register(context, BEEnchantments.PHASE, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 10, 50, 12,
                 coloredDescription(BEEnchantments.PHASE, 0xFFAA00)));
-        register(context, BEEnchantments.BOUNTY, BEEnchantmentBuilders.leveled(blocks, 3, 5, 10, 5, 50, 0, 8,
-                coloredDescription(BEEnchantments.BOUNTY, 0xFFAA00)));
         register(context, BEEnchantments.RICH_SMELTING, BEEnchantmentBuilders.leveled(blocks, 3, 4, 15, 8, 50, 0, 12,
                 coloredDescription(BEEnchantments.RICH_SMELTING, 0xFFAA00)));
 
         // ==================== 常见 ====================
         register(context, BEEnchantments.FIREPROOF, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.FIREPROOF, 0xFFFF55)));
-        register(context, BEEnchantments.BLAST_WARD, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
-                coloredDescription(BEEnchantments.BLAST_WARD, 0xFFFF55)));
+        register(context, BEEnchantments.BLAST_WARD, BEEnchantmentBuilders.singleLevel(blocks, 6, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.BLAST_WARD, 0xFF55FF)));
         register(context, BEEnchantments.SELFLIGHT, BEEnchantmentBuilders.singleLevel(blocks, 6, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.SELFLIGHT, 0xFF55FF)));
-
+        register(context, BEEnchantments.AUTO_EJECT, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 10, 50, 12,
+                coloredDescription(BEEnchantments.AUTO_EJECT, 0xFFAA00)));
+        register(context, BEEnchantments.FRUGAL, BEEnchantmentBuilders.leveled(blocks, 3, 5, 10, 5, 50, 0, 8,
+                coloredDescription(BEEnchantments.FRUGAL, 0xFFAA00)));
+        register(context, BEEnchantments.DAYSTRIDE, BEEnchantmentBuilders.leveled(blocks, 6, 4, 12, 6, 50, 0, 12,
+                coloredDescription(BEEnchantments.DAYSTRIDE, 0xFF55FF)));
+        register(context, BEEnchantments.BOUNTY, BEEnchantmentBuilders.leveled(blocks, 3, 5, 10, 5, 50, 0, 8,
+                coloredDescription(BEEnchantments.BOUNTY, 0xFFAA00)));
     }
 
     private static Component coloredDescription(ResourceKey<Enchantment> key, int rgb) {

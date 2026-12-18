@@ -1,7 +1,7 @@
 package com.chinaex123.block_enchantment.mixin;
 
-import com.chinaex123.block_enchantment.access.BELightEngineAccess;
 import com.chinaex123.block_enchantment.enchantment.BEEffects;
+import com.chinaex123.block_enchantment.util.access.BELightEngineAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
