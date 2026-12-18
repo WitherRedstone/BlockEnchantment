@@ -1,11 +1,15 @@
 package com.chinaex123.block_enchantment.mixin;
 
+import com.chinaex123.block_enchantment.enchantment.BEOutputBonuses;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +18,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Level.class)
 public abstract class LevelMixin {
+
+    @WrapOperation(
+            method = "tickBlockEntities",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/level/block/entity/TickingBlockEntity;tick()V"
+            )
+    )
+    private void BE$tickWithOutputBonus(TickingBlockEntity ticker, Operation<Void> original) {
+        if ((Object) this instanceof ServerLevel level) {
+            BEOutputBonuses.tickWithBonus(level, ticker.getPos(), () -> original.call(ticker));
+        } else {
+            original.call(ticker);
+        }
+    }
 
     @Inject(
             method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",

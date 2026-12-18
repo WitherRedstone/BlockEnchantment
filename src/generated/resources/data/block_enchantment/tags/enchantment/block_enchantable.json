@@ -5,6 +5,8 @@
     "block_enchantment:fireproof",
     "block_enchantment:blast_ward",
     "block_enchantment:phase",
+    "block_enchantment:bounty",
+    "block_enchantment:rich_smelting",
     "block_enchantment:selflight",
     "minecraft:silk_touch"
   ]

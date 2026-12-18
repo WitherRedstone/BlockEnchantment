@@ -22,6 +22,10 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> GLOWLESS = key("glowless");
     /** 穿行：只有玩家可以穿过附魔方块。 */
     ResourceKey<Enchantment> PHASE = key("phase");
+    /** 增产：附魔方块产出时有概率额外产出。 */
+    ResourceKey<Enchantment> BOUNTY = key("bounty");
+    /** 富熔炼：附魔方块产出时有概率三倍产出。 */
+    ResourceKey<Enchantment> RICH_SMELTING = key("rich_smelting");
 
     static ResourceKey<Enchantment> key(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, BlockEnchantment.id(name));

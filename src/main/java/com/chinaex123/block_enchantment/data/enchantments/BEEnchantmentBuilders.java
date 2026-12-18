@@ -23,13 +23,20 @@ public final class BEEnchantmentBuilders {
     public static Enchantment singleLevel(HolderSet<Item> blocks, int weight, int maxLevel,
                                           int minCost, int maxCost, int anvilCost,
                                           Component description) {
+        return leveled(blocks, weight, maxLevel, minCost, 0, maxCost, 0, anvilCost, description);
+    }
+
+    public static Enchantment leveled(HolderSet<Item> blocks, int weight, int maxLevel,
+                                      int minCost, int minCostPerLevel,
+                                      int maxCost, int maxCostPerLevel,
+                                      int anvilCost, Component description) {
         Enchantment.EnchantmentDefinition definition = Enchantment.definition(
                 blocks,
                 blocks,
                 weight,
                 maxLevel,
-                Enchantment.constantCost(minCost),
-                Enchantment.constantCost(maxCost),
+                Enchantment.dynamicCost(minCost, minCostPerLevel),
+                Enchantment.dynamicCost(maxCost, maxCostPerLevel),
                 anvilCost,
                 EquipmentSlotGroup.MAINHAND
         );

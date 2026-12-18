@@ -14,6 +14,10 @@
   "enchantment.block_enchantment.blast_ward.desc": "附魔方块不会被爆炸破坏。",
   "enchantment.block_enchantment.phase": "穿行",
   "enchantment.block_enchantment.phase.desc": "只有玩家可以穿过附魔方块。",
+  "enchantment.block_enchantment.bounty": "增产",
+  "enchantment.block_enchantment.bounty.desc": "附魔方块产出时有概率额外产出。",
+  "enchantment.block_enchantment.rich_smelting": "富熔炼",
+  "enchantment.block_enchantment.rich_smelting.desc": "附魔方块产出时有概率三倍产出。",
   "enchantment.block_enchantment.selflight": "自明",
   "enchantment.block_enchantment.selflight.desc": "附魔方块会发出最高等级的光。"
 }

@@ -2,6 +2,8 @@
   "values": [
     "block_enchantment:indestructible",
     "block_enchantment:glowless",
-    "block_enchantment:phase"
+    "block_enchantment:phase",
+    "block_enchantment:bounty",
+    "block_enchantment:rich_smelting"
   ]
 }

@@ -25,6 +25,15 @@ public final class BEEnchantmentHelper {
         return false;
     }
 
+    public static int level(ItemEnchantments enchantments, ResourceKey<Enchantment> key) {
+        for (Holder<Enchantment> holder : enchantments.keySet()) {
+            if (holder.unwrapKey().filter(key::equals).isPresent()) {
+                return enchantments.getLevel(holder);
+            }
+        }
+        return 0;
+    }
+
     public static boolean has(ItemStack stack, ResourceKey<Enchantment> key) {
         return has(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY), key);
     }
