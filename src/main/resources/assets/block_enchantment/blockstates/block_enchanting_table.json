@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "block_enchantment:block/block_enchanting_table"
+    }
+  }
+}

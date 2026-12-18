@@ -1,0 +1,29 @@
+package com.chinaex123.block_enchantment.data;
+
+import com.chinaex123.block_enchantment.BlockEnchantment;
+import com.chinaex123.block_enchantment.init.BEEnchantmentTags;
+import com.chinaex123.block_enchantment.init.BEEnchantments;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.EnchantmentTagsProvider;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
+    public ModEnchantmentTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
+                                      @Nullable ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, BlockEnchantment.MODID, existingFileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
+                .add(BEEnchantments.INDESTRUCTIBLE)
+                .add(BEEnchantments.GLOWLESS)
+                .add(BEEnchantments.FIREPROOF)
+                .add(Enchantments.SILK_TOUCH);
+    }
+}

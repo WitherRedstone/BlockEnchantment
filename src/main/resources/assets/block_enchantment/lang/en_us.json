@@ -1,0 +1,10 @@
+{
+  "itemGroup.block_enchantment_tab": "Block Enchanting Table",
+
+  "block.block_enchantment.block_enchanting_table": "Block Enchanting Table",
+  "container.block_enchantment.block_enchanting_table": "Block Enchanting Table",
+
+  "enchantment.block_enchantment.indestructible": "Indestructible",
+  "enchantment.block_enchantment.glowless": "Glowless",
+  "enchantment.block_enchantment.fireproof": "Fireproof"
+}

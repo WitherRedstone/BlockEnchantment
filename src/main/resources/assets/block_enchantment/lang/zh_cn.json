@@ -1,0 +1,10 @@
+{
+  "itemGroup.block_enchantment_tab": "方块附魔台",
+
+  "block.block_enchantment.block_enchanting_table": "方块附魔台",
+  "container.block_enchantment.block_enchanting_table": "方块附魔台",
+
+  "enchantment.block_enchantment.indestructible": "不毁",
+  "enchantment.block_enchantment.glowless": "消光",
+  "enchantment.block_enchantment.fireproof": "防火"
+}

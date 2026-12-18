@@ -1,0 +1,114 @@
+package com.chinaex123.block_enchantment.event;
+
+import com.chinaex123.block_enchantment.BlockEnchantment;
+import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
+import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
+import com.chinaex123.block_enchantment.init.BEEnchantments;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+
+import java.util.List;
+
+@EventBusSubscriber(modid = BlockEnchantment.MODID)
+public final class BEBlockEvents {
+
+    @SubscribeEvent
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Player player)) {
+            return;
+        }
+        BlockState placed = event.getPlacedBlock();
+        ItemStack stack = findPlacedStack(player, placed);
+        if (stack.isEmpty()) {
+            return;
+        }
+        ItemEnchantments enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        BlockEnchantmentData data = BlockEnchantmentData.get(level);
+        if (enchantments.isEmpty()) {
+            data.remove(level, event.getPos());
+        } else {
+            data.put(level, event.getPos(), placed.getBlock(), enchantments);
+        }
+    }
+
+    private static ItemStack findPlacedStack(Player player, BlockState placed) {
+        ItemStack mainHand = player.getMainHandItem();
+        if (mainHand.getItem() instanceof BlockItem blockItem && blockItem.getBlock() == placed.getBlock()) {
+            return mainHand;
+        }
+        ItemStack offHand = player.getOffhandItem();
+        if (offHand.getItem() instanceof BlockItem blockItem && blockItem.getBlock() == placed.getBlock()) {
+            return offHand;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            BlockEnchantmentData data = BlockEnchantmentData.get(level);
+            if (data.hasEnchantment(level, event.getPos(), BEEnchantments.INDESTRUCTIBLE)) {
+                event.setCanceled(true);
+            } else if (event.getPlayer().isCreative()) {
+                data.remove(level, event.getPos());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlockDrops(BlockDropsEvent event) {
+        ServerLevel level = event.getLevel();
+        BlockEnchantmentData data = BlockEnchantmentData.get(level);
+        BlockEnchantmentData.Entry entry = data.get(level, event.getPos());
+        if (entry == null) {
+            return;
+        }
+        ItemStack tool = event.getTool();
+        if (!tool.isEmpty() && BEEnchantmentHelper.has(tool, Enchantments.SILK_TOUCH)) {
+            BlockState state = event.getState();
+            ItemStack dropped = new ItemStack(state.getBlock());
+            if (!dropped.isEmpty()) {
+                ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(
+                        dropped.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+                for (var holder : entry.enchantments().keySet()) {
+                    enchantments.set(holder, entry.enchantments().getLevel(holder));
+                }
+                dropped.set(DataComponents.ENCHANTMENTS, enchantments.toImmutable());
+                if (BEEnchantmentHelper.has(entry.enchantments(), BEEnchantments.GLOWLESS)) {
+                    dropped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+                }
+                List<ItemEntity> drops = event.getDrops();
+                drops.removeIf(entity -> entity.getItem().getItem() == state.getBlock().asItem());
+                BlockPos pos = event.getPos();
+                drops.add(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, dropped));
+            }
+        }
+        data.remove(level, event.getPos());
+    }
+
+    @SubscribeEvent
+    public static void onExplosion(ExplosionEvent.Detonate event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockEnchantmentData data = BlockEnchantmentData.get(level);
+        event.getAffectedBlocks().removeIf(pos ->
+                data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE));
+        for (BlockPos pos : event.getAffectedBlocks()) {
+            data.remove(level, pos);
+        }
+    }
+}
