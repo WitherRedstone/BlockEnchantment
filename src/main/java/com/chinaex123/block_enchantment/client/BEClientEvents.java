@@ -5,11 +5,14 @@ import com.chinaex123.block_enchantment.client.gui.BlockEnchantingTableRenderer;
 import com.chinaex123.block_enchantment.client.gui.BlockEnchantingTableScreen;
 import com.chinaex123.block_enchantment.init.BEBlockEntity;
 import com.chinaex123.block_enchantment.init.BEMenuTypes;
+import com.chinaex123.block_enchantment.network.BEGlowClientCache;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 @EventBusSubscriber(modid = BlockEnchantment.MODID, value = Dist.CLIENT)
 public final class BEClientEvents {
@@ -22,5 +25,15 @@ public final class BEClientEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(BEBlockEntity.BLOCK_ENCHANTING_TABLE.get(), BlockEnchantingTableRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void renderBlockGlow(RenderLevelStageEvent event) {
+        BEBlockGlowRenderer.render(event);
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        BEGlowClientCache.clear();
     }
 }

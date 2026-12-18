@@ -31,6 +31,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 
 import java.util.List;
@@ -71,7 +72,7 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
 
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof BlockItem;
+                return isUnenchantedBlock(stack);
             }
         });
         this.addSlot(new Slot(this.enchantSlots, 1, 35, 47) {
@@ -112,7 +113,7 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
     public void slotsChanged(Container inventory) {
         if (inventory == this.enchantSlots) {
             ItemStack stack = inventory.getItem(0);
-            if (!stack.isEmpty() && stack.getItem() instanceof BlockItem) {
+            if (isUnenchantedBlock(stack)) {
                 this.access.execute((level, pos) -> {
                     IdMap<Holder<Enchantment>> idMap = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
                     float bookshelfPower = 0.0F;
@@ -176,7 +177,7 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
             }
             if (this.costs[id] <= 0
                     || itemstack.isEmpty()
-                    || !(itemstack.getItem() instanceof BlockItem)
+                    || !isUnenchantedBlock(itemstack)
                     || (player.experienceLevel < levelCost || player.experienceLevel < this.costs[id]) && !player.getAbilities().instabuild) {
                 return false;
             }
@@ -231,14 +232,25 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
         float variance = (this.random.nextFloat() + this.random.nextFloat() - 1.0F) * 0.15F;
         level = Mth.clamp(Math.round(level + level * variance), 1, Integer.MAX_VALUE);
 
-        List<EnchantmentInstance> candidates = this.getAvailableEnchantmentResults(level, optional.get());
+        HolderSet<Enchantment> available = optional.get();
+        int minimumCost = Integer.MAX_VALUE;
+        for (Holder<Enchantment> holder : available) {
+            Enchantment enchantment = holder.value();
+            minimumCost = Math.min(minimumCost, enchantment.getMinCost(enchantment.getMinLevel()));
+        }
+        if (minimumCost != Integer.MAX_VALUE) {
+            level = Math.max(level, minimumCost);
+        }
+
+        List<EnchantmentInstance> candidates = this.getAvailableEnchantmentResults(level, available);
         List<EnchantmentInstance> result = Lists.newArrayList();
         if (candidates.isEmpty()) {
             return result;
         }
 
+        int maxEnchantments = BECommonConfig.MAX_ENCHANTMENTS_PER_OPERATION.get();
         WeightedRandom.getRandomItem(this.random, candidates).ifPresent(result::add);
-        while (this.random.nextInt(50) <= level) {
+        while (result.size() < maxEnchantments && this.random.nextInt(50) <= level) {
             if (!result.isEmpty()) {
                 EnchantmentHelper.filterCompatibleEnchantments(candidates, Util.lastOf(result));
             }
@@ -326,5 +338,10 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
             slot.onTake(player, itemstack1);
         }
         return itemstack;
+    }
+
+    private static boolean isUnenchantedBlock(ItemStack stack) {
+        return stack.getItem() instanceof BlockItem
+                && stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).isEmpty();
     }
 }

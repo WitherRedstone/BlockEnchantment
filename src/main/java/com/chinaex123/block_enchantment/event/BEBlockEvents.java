@@ -4,9 +4,11 @@ import com.chinaex123.block_enchantment.BlockEnchantment;
 import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.chinaex123.block_enchantment.network.BENetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
@@ -60,7 +63,8 @@ public final class BEBlockEvents {
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (event.getLevel() instanceof ServerLevel level) {
             BlockEnchantmentData data = BlockEnchantmentData.get(level);
-            if (data.hasEnchantment(level, event.getPos(), BEEnchantments.INDESTRUCTIBLE)) {
+            if (!event.getPlayer().isCreative()
+                    && data.hasEnchantment(level, event.getPos(), BEEnchantments.INDESTRUCTIBLE)) {
                 event.setCanceled(true);
             } else if (event.getPlayer().isCreative()) {
                 data.remove(level, event.getPos());
@@ -109,6 +113,30 @@ public final class BEBlockEvents {
                 data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE));
         for (BlockPos pos : event.getAffectedBlocks()) {
             data.remove(level, pos);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            BENetwork.sendFullSync(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ServerLevel level = player.server.getLevel(event.getTo());
+            if (level != null) {
+                BENetwork.sendFullSync(player, level);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            BENetwork.sendFullSync(player);
         }
     }
 }

@@ -2,6 +2,7 @@ package com.chinaex123.block_enchantment.enchantment;
 
 import com.chinaex123.block_enchantment.BlockEnchantment;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.chinaex123.block_enchantment.network.BENetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -17,7 +18,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public final class BlockEnchantmentData extends SavedData {
     private static final String DATA_NAME = BlockEnchantment.MODID + "_blocks";
@@ -42,6 +45,7 @@ public final class BlockEnchantmentData extends SavedData {
         if (level.getBlockState(pos).getBlock() != entry.block()) {
             this.entries.remove(pos);
             this.setDirty();
+            BENetwork.sendGlowUpdate(level, pos, false);
             return null;
         }
         return entry;
@@ -53,13 +57,36 @@ public final class BlockEnchantmentData extends SavedData {
         } else {
             this.entries.put(pos.immutable(), new Entry(block, enchantments));
             this.setDirty();
+            BENetwork.sendGlowUpdate(level, pos, isGlowing(enchantments));
         }
     }
 
     public void remove(ServerLevel level, BlockPos pos) {
         if (this.entries.remove(pos) != null) {
             this.setDirty();
+            BENetwork.sendGlowUpdate(level, pos, false);
         }
+    }
+
+    public Set<BlockPos> glowingPositions(ServerLevel level) {
+        Set<BlockPos> positions = new HashSet<>();
+        this.entries.entrySet().removeIf(entry -> {
+            if (level.getBlockState(entry.getKey()).getBlock() != entry.getValue().block()) {
+                this.setDirty();
+                return true;
+            }
+            return false;
+        });
+        for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
+            if (isGlowing(entry.getValue().enchantments())) {
+                positions.add(entry.getKey());
+            }
+        }
+        return positions;
+    }
+
+    public static boolean isGlowing(ItemEnchantments enchantments) {
+        return !enchantments.isEmpty() && !BEEnchantmentHelper.has(enchantments, BEEnchantments.GLOWLESS);
     }
 
     public boolean hasEnchantment(ServerLevel level, BlockPos pos, ResourceKey<Enchantment> key) {

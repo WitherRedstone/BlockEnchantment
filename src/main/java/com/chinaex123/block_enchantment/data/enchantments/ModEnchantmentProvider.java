@@ -19,9 +19,9 @@ public final class ModEnchantmentProvider {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderSet<Item> blocks = items.getOrThrow(BEItemTags.ENCHANTABLE_BLOCKS);
 
-        register(context, BEEnchantments.INDESTRUCTIBLE, BEEnchantmentBuilders.singleLevel(blocks, 4, 1, 12, 50, 24,
+        register(context, BEEnchantments.INDESTRUCTIBLE, BEEnchantmentBuilders.singleLevel(blocks, 2, 1, 12, 50, 24,
                 coloredDescription(BEEnchantments.INDESTRUCTIBLE, 0xFFAA00)));
-        register(context, BEEnchantments.GLOWLESS, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
+        register(context, BEEnchantments.GLOWLESS, BEEnchantmentBuilders.singleLevel(blocks, 2, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.GLOWLESS, 0xFFFF55)));
         register(context, BEEnchantments.FIREPROOF, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.FIREPROOF, 0xFFFF55)));

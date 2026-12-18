@@ -3,24 +3,45 @@ package com.chinaex123.block_enchantment.init;
 import com.chinaex123.block_enchantment.BlockEnchantment;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public interface BECreativeModeTabs {
-    DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlockEnchantment.MODID);
 
-    DeferredHolder<CreativeModeTab, CreativeModeTab> MOB_JAR_TAB =
+    DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlockEnchantment.MODID);
+
+    DeferredHolder<CreativeModeTab, CreativeModeTab> BLOCK_ENCHANTING_TAB =
             CREATIVE_MODE_TABS.register(BlockEnchantment.MODID + "_tab", () -> CreativeModeTab.builder()
                     .icon(() -> new ItemStack(BEItem.BLOCK_ENCHANTING_TABLE.get()))
                     .title(Component.translatable("itemGroup." + BlockEnchantment.MODID))
-                    .displayItems((parameters, output) -> addItems(output))
+                    .displayItems(BECreativeModeTabs::addItems)
                     .build());
 
-    private static void addItems(CreativeModeTab.Output output) {
+    private static void addItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         output.accept(BEItem.BLOCK_ENCHANTING_TABLE.get());
+
+        addEnchantmentBook(parameters, output, BEEnchantments.INDESTRUCTIBLE);
+        addEnchantmentBook(parameters, output, BEEnchantments.GLOWLESS);
+        addEnchantmentBook(parameters, output, BEEnchantments.FIREPROOF);
+    }
+
+    private static void addEnchantmentBook(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output, ResourceKey<Enchantment> key) {
+        parameters.holders()
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .get(key)
+                .ifPresent(holder -> {
+                    for (int level = 1; level <= holder.value().getMaxLevel(); level++) {
+                        output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(holder, level)));
+                    }
+                });
     }
 
     static void register(IEventBus bus) {
