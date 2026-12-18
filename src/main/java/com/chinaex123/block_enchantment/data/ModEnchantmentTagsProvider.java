@@ -31,11 +31,7 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.INDESTRUCTIBLE)
                 .add(BEEnchantments.GLOWLESS)
                 .add(BEEnchantments.PHASE)
-                .add(BEEnchantments.BOUNTY)
-                .add(BEEnchantments.RICH_SMELTING)
-                .add(BEEnchantments.AUTO_EJECT)
-                .add(BEEnchantments.FRUGAL)
-                .add(BEEnchantments.DAYSTRIDE);
+                .add(BEEnchantments.RICH_SMELTING);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
