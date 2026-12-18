@@ -47,16 +47,8 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
     private static final int[] ENCHANTMENT_ROW_Y = new int[]{14, 34, 53};
     private static final int[] ENCHANTMENT_ROW_HEIGHT = new int[]{20, 19, 20};
     private static final ResourceLocation ENCHANTING_BOOK_LOCATION = ResourceLocation.withDefaultNamespace("textures/entity/enchanting_table_book.png");
-    private static final ResourceLocation[] ENABLED_LEVEL_SPRITES = new ResourceLocation[]{
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_1"),
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_2"),
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_3")
-    };
-    private static final ResourceLocation[] DISABLED_LEVEL_SPRITES = new ResourceLocation[]{
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_1_disabled"),
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_2_disabled"),
-            ResourceLocation.withDefaultNamespace("container/enchanting_table/level_3_disabled")
-    };
+    private static final ResourceLocation XP_ORB_TEXTURE = BlockEnchantment.id("textures/gui/xp_orb.png");
+    private static final ResourceLocation XP_ORB_DISABLED_TEXTURE = BlockEnchantment.id("textures/gui/xp_orb_disabled.png");
 
     private final RandomSource random = RandomSource.create();
     private BookModel bookModel;
@@ -122,17 +114,21 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
             }
 
             if (cost > 0) {
-                ResourceLocation levelSprite = affordable ? ENABLED_LEVEL_SPRITES[slot] : DISABLED_LEVEL_SPRITES[slot];
-                guiGraphics.blitSprite(levelSprite, left + 60, top + 15 + 19 * slot, 16, 16);
+                int iconY = top + 15 + 19 * slot;
+                guiGraphics.blit(affordable ? XP_ORB_TEXTURE : XP_ORB_DISABLED_TEXTURE,
+                        left + 60, iconY, 0, 0, 16, 16, 16, 16);
+                guiGraphics.drawString(this.font, String.valueOf(actualCost), left + 73, iconY + 3,
+                        affordable ? 0xC8FF8F : 0x8FA57F, true);
             }
 
             if (hasOffer) {
                 String costString = String.valueOf(cost);
-                int clueWidth = 86 - this.font.width(costString);
+                int iconExtra = Math.max(0, this.font.width(String.valueOf(actualCost)) - 5);
+                int clueWidth = 86 - this.font.width(costString) - iconExtra;
                 FormattedText clue = EnchantmentNames.getInstance().getRandomName(this.font, clueWidth);
                 int clueColor = !affordable ? 0x342F25 : (hovered ? 0xFFFF80 : 0x685E4A);
                 int costColor = affordable ? 0x80FF20 : 0x407F10;
-                guiGraphics.drawWordWrap(this.font, clue, left + 80, top + 16 + 19 * slot, clueWidth, clueColor);
+                guiGraphics.drawWordWrap(this.font, clue, left + 80 + iconExtra, top + 16 + 19 * slot, clueWidth, clueColor);
                 guiGraphics.drawString(this.font, costString, left + 80 + 86 - this.font.width(costString), top + 16 + 19 * slot + 7, costColor);
             }
         }
@@ -177,6 +173,7 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
         for (int i = 0; i < 3; i++) {
             if (this.menu.costs[i] != 0) {
                 flag = true;
+                break;
             }
         }
 
