@@ -9,5 +9,11 @@
   "enchantment.block_enchantment.glowless": "消光",
   "enchantment.block_enchantment.glowless.desc": "附魔方块完全无法被破坏。",
   "enchantment.block_enchantment.fireproof": "防火",
-  "enchantment.block_enchantment.fireproof.desc": "附魔方块不会被火焰烧毁。"
+  "enchantment.block_enchantment.fireproof.desc": "附魔方块不会被火焰烧毁。",
+  "enchantment.block_enchantment.blast_ward": "抗爆",
+  "enchantment.block_enchantment.blast_ward.desc": "附魔方块不会被爆炸破坏。",
+  "enchantment.block_enchantment.phase": "穿行",
+  "enchantment.block_enchantment.phase.desc": "只有玩家可以穿过附魔方块。",
+  "enchantment.block_enchantment.selflight": "自明",
+  "enchantment.block_enchantment.selflight.desc": "附魔方块会发出最高等级的光。"
 }

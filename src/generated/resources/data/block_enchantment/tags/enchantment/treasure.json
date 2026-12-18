@@ -1,6 +1,7 @@
 {
   "values": [
     "block_enchantment:indestructible",
-    "block_enchantment:glowless"
+    "block_enchantment:glowless",
+    "block_enchantment:phase"
   ]
 }

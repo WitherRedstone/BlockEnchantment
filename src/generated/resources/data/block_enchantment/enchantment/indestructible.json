@@ -1,7 +1,7 @@
 {
   "anvil_cost": 24,
   "description": {
-    "color": "#FFAA00",
+    "color": "#FF00BB",
     "translate": "enchantment.block_enchantment.indestructible"
   },
   "max_cost": {
@@ -18,5 +18,5 @@
     "mainhand"
   ],
   "supported_items": "#block_enchantment:enchantable_blocks",
-  "weight": 2
+  "weight": 1
 }

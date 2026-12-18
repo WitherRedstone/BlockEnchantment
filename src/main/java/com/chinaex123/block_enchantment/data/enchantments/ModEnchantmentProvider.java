@@ -19,12 +19,22 @@ public final class ModEnchantmentProvider {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderSet<Item> blocks = items.getOrThrow(BEItemTags.ENCHANTABLE_BLOCKS);
 
-        register(context, BEEnchantments.INDESTRUCTIBLE, BEEnchantmentBuilders.singleLevel(blocks, 2, 1, 12, 50, 24,
-                coloredDescription(BEEnchantments.INDESTRUCTIBLE, 0xFFAA00)));
-        register(context, BEEnchantments.GLOWLESS, BEEnchantmentBuilders.singleLevel(blocks, 2, 1, 8, 50, 8,
-                coloredDescription(BEEnchantments.GLOWLESS, 0xFFFF55)));
+        // ==================== 宝藏 ====================
+        register(context, BEEnchantments.INDESTRUCTIBLE, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 12, 50, 24,
+                coloredDescription(BEEnchantments.INDESTRUCTIBLE, 0xFF00BB)));
+        register(context, BEEnchantments.GLOWLESS, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.GLOWLESS, 0xFFAA00)));
+        register(context, BEEnchantments.PHASE, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 10, 50, 12,
+                coloredDescription(BEEnchantments.PHASE, 0xFFAA00)));
+
+        // ==================== 常见 ====================
         register(context, BEEnchantments.FIREPROOF, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.FIREPROOF, 0xFFFF55)));
+        register(context, BEEnchantments.BLAST_WARD, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.BLAST_WARD, 0xFF6666)));
+        register(context, BEEnchantments.SELFLIGHT, BEEnchantmentBuilders.singleLevel(blocks, 6, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.SELFLIGHT, 0xFF55FF)));
+
     }
 
     private static Component coloredDescription(ResourceKey<Enchantment> key, int rgb) {

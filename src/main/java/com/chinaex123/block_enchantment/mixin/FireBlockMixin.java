@@ -16,8 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FireBlock.class)
 public abstract class FireBlockMixin {
+
     @Inject(method = "checkBurnOut", at = @At("HEAD"), cancellable = true)
-    private void blockEnchantment$checkBurnOut(Level level, BlockPos pos, int chance, RandomSource random, int age, Direction face, CallbackInfo ci) {
+    private void BE$checkBurnOut(Level level, BlockPos pos, int chance, RandomSource random, int age, Direction face, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel
                 && BlockEnchantmentData.get(serverLevel).protectsFromFire(serverLevel, pos)) {
             ci.cancel();
@@ -25,7 +26,7 @@ public abstract class FireBlockMixin {
     }
 
     @Inject(method = "canCatchFire", at = @At("HEAD"), cancellable = true)
-    private void blockEnchantment$canCatchFire(BlockGetter level, BlockPos pos, Direction face, CallbackInfoReturnable<Boolean> cir) {
+    private void BE$canCatchFire(BlockGetter level, BlockPos pos, Direction face, CallbackInfoReturnable<Boolean> cir) {
         if (level instanceof ServerLevel serverLevel
                 && BlockEnchantmentData.get(serverLevel).protectsFromFire(serverLevel, pos)) {
             cir.setReturnValue(false);

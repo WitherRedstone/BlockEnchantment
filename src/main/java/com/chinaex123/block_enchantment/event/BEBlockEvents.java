@@ -112,7 +112,8 @@ public final class BEBlockEvents {
         }
         BlockEnchantmentData data = BlockEnchantmentData.get(level);
         event.getAffectedBlocks().removeIf(pos ->
-                data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE));
+                data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE)
+                        || data.hasEnchantment(level, pos, BEEnchantments.BLAST_WARD));
         for (BlockPos pos : event.getAffectedBlocks()) {
             data.remove(level, pos);
         }

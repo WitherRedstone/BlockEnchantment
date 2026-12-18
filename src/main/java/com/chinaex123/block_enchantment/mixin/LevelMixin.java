@@ -14,12 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Level.class)
 public abstract class LevelMixin {
+
     @Inject(
             method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
             at = @At("HEAD"),
             cancellable = true
     )
-    private void blockEnchantment$preventIndestructibleReplace(
+    private void BE$preventIndestructibleReplace(
             BlockPos pos, BlockState state, int flags, int recursionLeft, CallbackInfoReturnable<Boolean> cir
     ) {
         if ((Object) this instanceof ServerLevel level
@@ -34,7 +35,7 @@ public abstract class LevelMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void blockEnchantment$preventIndestructibleDestroy(
+    private void BE$preventIndestructibleDestroy(
             BlockPos pos, boolean dropBlock, Entity entity, int recursionLeft, CallbackInfoReturnable<Boolean> cir
     ) {
         if ((Object) this instanceof ServerLevel level

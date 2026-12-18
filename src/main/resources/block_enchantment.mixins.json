@@ -7,7 +7,15 @@
     "ItemEntityMixin",
     "EntityMixin",
     "LevelMixin",
-    "FallingBlockMixin"
+    "FallingBlockMixin",
+    "BlockCollisionsMixin",
+    "BlockLightEngineMixin",
+    "LightEngineMixin"
+  ],
+  "client": [
+    "client.RenderChunkRegionMixin",
+    "client.ClientLevelBlockStateMixin",
+    "client.EntityRenderDispatcherMixin"
   ],
   "injectors": {
     "defaultRequire": 1

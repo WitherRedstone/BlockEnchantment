@@ -29,12 +29,16 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
         // ==================== 模组 ====================
         tag(BEEnchantmentTags.TREASURE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
-                .add(BEEnchantments.GLOWLESS);
+                .add(BEEnchantments.GLOWLESS)
+                .add(BEEnchantments.PHASE);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
                 .add(BEEnchantments.GLOWLESS)
                 .add(BEEnchantments.FIREPROOF)
+                .add(BEEnchantments.BLAST_WARD)
+                .add(BEEnchantments.PHASE)
+                .add(BEEnchantments.SELFLIGHT)
                 .add(Enchantments.SILK_TOUCH);
     }
 }

@@ -28,9 +28,15 @@ public interface BECreativeModeTabs {
     private static void addItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         output.accept(BEItem.BLOCK_ENCHANTING_TABLE.get());
 
+        // ==================== 宝藏 ====================
         addEnchantmentBook(parameters, output, BEEnchantments.INDESTRUCTIBLE);
         addEnchantmentBook(parameters, output, BEEnchantments.GLOWLESS);
+        addEnchantmentBook(parameters, output, BEEnchantments.PHASE);
+
+        // ==================== 常见 ====================
         addEnchantmentBook(parameters, output, BEEnchantments.FIREPROOF);
+        addEnchantmentBook(parameters, output, BEEnchantments.BLAST_WARD);
+        addEnchantmentBook(parameters, output, BEEnchantments.SELFLIGHT);
     }
 
     private static void addEnchantmentBook(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output, ResourceKey<Enchantment> key) {

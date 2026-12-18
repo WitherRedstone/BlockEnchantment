@@ -16,6 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.saveddata.SavedData;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -46,6 +47,8 @@ public final class BlockEnchantmentData extends SavedData {
             this.entries.remove(pos);
             this.setDirty();
             BENetwork.sendGlowUpdate(level, pos, false);
+            BENetwork.sendEffectUpdate(level, pos, 0);
+            refreshLight(level, pos, entry, null);
             return null;
         }
         return entry;
@@ -55,16 +58,23 @@ public final class BlockEnchantmentData extends SavedData {
         if (enchantments.isEmpty()) {
             this.remove(level, pos);
         } else {
-            this.entries.put(pos.immutable(), new Entry(block, enchantments));
+            Entry previous = this.entries.get(pos);
+            Entry entry = new Entry(block, enchantments);
+            this.entries.put(pos.immutable(), entry);
             this.setDirty();
             BENetwork.sendGlowUpdate(level, pos, isGlowing(enchantments));
+            BENetwork.sendEffectUpdate(level, pos, BEEffects.flags(enchantments));
+            refreshLight(level, pos, previous, entry);
         }
     }
 
     public void remove(ServerLevel level, BlockPos pos) {
-        if (this.entries.remove(pos) != null) {
+        Entry previous = this.entries.remove(pos);
+        if (previous != null) {
             this.setDirty();
             BENetwork.sendGlowUpdate(level, pos, false);
+            BENetwork.sendEffectUpdate(level, pos, 0);
+            refreshLight(level, pos, previous, null);
         }
     }
 
@@ -73,6 +83,9 @@ public final class BlockEnchantmentData extends SavedData {
         this.entries.entrySet().removeIf(entry -> {
             if (level.getBlockState(entry.getKey()).getBlock() != entry.getValue().block()) {
                 this.setDirty();
+                BENetwork.sendGlowUpdate(level, entry.getKey(), false);
+                BENetwork.sendEffectUpdate(level, entry.getKey(), 0);
+                refreshLight(level, entry.getKey(), entry.getValue(), null);
                 return true;
             }
             return false;
@@ -80,6 +93,37 @@ public final class BlockEnchantmentData extends SavedData {
         for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
             if (isGlowing(entry.getValue().enchantments())) {
                 positions.add(entry.getKey());
+            }
+        }
+        return positions;
+    }
+
+    private static void refreshLight(ServerLevel level, BlockPos pos, @Nullable Entry previous, @Nullable Entry next) {
+        boolean was = previous != null && BEEnchantmentHelper.has(previous.enchantments(), BEEnchantments.SELFLIGHT);
+        boolean is = next != null && BEEnchantmentHelper.has(next.enchantments(), BEEnchantments.SELFLIGHT);
+        if (was != is) {
+            level.getLightEngine().checkBlock(pos);
+        }
+    }
+
+    public Map<BlockPos, Integer> effectPositions() {
+        Map<BlockPos, Integer> positions = new HashMap<>();
+        for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
+            int flags = BEEffects.flags(entry.getValue().enchantments());
+            if (flags != 0) {
+                positions.put(entry.getKey().immutable(), flags);
+            }
+        }
+        return positions;
+    }
+
+    public Set<BlockPos> positions(int chunkX, int chunkZ, int flag) {
+        Set<BlockPos> positions = new HashSet<>();
+        for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
+            BlockPos pos = entry.getKey();
+            if (pos.getX() >> 4 == chunkX && pos.getZ() >> 4 == chunkZ
+                    && (BEEffects.flags(entry.getValue().enchantments()) & flag) != 0) {
+                positions.add(pos);
             }
         }
         return positions;

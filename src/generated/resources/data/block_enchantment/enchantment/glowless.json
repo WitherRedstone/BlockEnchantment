@@ -1,7 +1,7 @@
 {
   "anvil_cost": 8,
   "description": {
-    "color": "#FFFF55",
+    "color": "#FFAA00",
     "translate": "enchantment.block_enchantment.glowless"
   },
   "max_cost": {
@@ -18,5 +18,5 @@
     "mainhand"
   ],
   "supported_items": "#block_enchantment:enchantable_blocks",
-  "weight": 2
+  "weight": 3
 }

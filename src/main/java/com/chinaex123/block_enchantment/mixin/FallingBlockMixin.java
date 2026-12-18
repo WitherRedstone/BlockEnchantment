@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FallingBlock.class)
 public abstract class FallingBlockMixin {
+
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    private void blockEnchantment$preventIndestructibleFall(
+    private void BE$preventIndestructibleFall(
             BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci
     ) {
         if (BlockEnchantmentData.get(level).hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE)) {

@@ -6,5 +6,8 @@
 
   "enchantment.block_enchantment.indestructible": "Indestructible",
   "enchantment.block_enchantment.glowless": "Glowless",
-  "enchantment.block_enchantment.fireproof": "Fireproof"
+  "enchantment.block_enchantment.fireproof": "Fireproof",
+  "enchantment.block_enchantment.blast_ward": "Blast Ward",
+  "enchantment.block_enchantment.phase": "Phase",
+  "enchantment.block_enchantment.selflight": "Selflight"
 }
