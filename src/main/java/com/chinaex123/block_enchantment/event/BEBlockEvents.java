@@ -15,6 +15,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.level.PistonEvent;
 
 import java.util.List;
 
@@ -113,6 +115,30 @@ public final class BEBlockEvents {
                 data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE));
         for (BlockPos pos : event.getAffectedBlocks()) {
             data.remove(level, pos);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPistonPre(PistonEvent.Pre event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        PistonStructureResolver resolver = event.getStructureHelper();
+        if (resolver == null || !resolver.resolve()) {
+            return;
+        }
+        BlockEnchantmentData data = BlockEnchantmentData.get(level);
+        for (BlockPos pos : resolver.getToPush()) {
+            if (data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE)) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+        for (BlockPos pos : resolver.getToDestroy()) {
+            if (data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE)) {
+                event.setCanceled(true);
+                return;
+            }
         }
     }
 

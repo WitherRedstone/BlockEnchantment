@@ -11,6 +11,9 @@ public interface BEEnchantmentTags {
     /** 可以在方块附魔台附魔的附魔。 */
     TagKey<Enchantment> BLOCK_ENCHANTABLE = modTag("block_enchantable");
 
+    /** 宝藏附魔，默认不在附魔台出现。 */
+    TagKey<Enchantment> TREASURE = modTag("treasure");
+
     private static TagKey<Enchantment> modTag(String name) {
         return TagKey.create(Registries.ENCHANTMENT, BlockEnchantment.id(name));
     }

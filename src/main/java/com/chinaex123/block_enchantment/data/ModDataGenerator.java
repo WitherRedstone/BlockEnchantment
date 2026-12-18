@@ -25,7 +25,6 @@ public final class ModDataGenerator {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-        generator.addProvider(event.includeClient(), new ModItemModelsProvider(packOutput, existingFileHelper));
         DatapackBuiltinEntriesProvider enchantments = new DatapackBuiltinEntriesProvider(
                 packOutput,
                 lookupProvider,
@@ -37,5 +36,7 @@ public final class ModDataGenerator {
         generator.addProvider(event.includeServer(), new ModItemTagsProvider(
                 packOutput, fullLookup, CompletableFuture.completedFuture(TagsProvider.TagLookup.empty()), existingFileHelper));
         generator.addProvider(event.includeServer(), new ModEnchantmentTagsProvider(packOutput, fullLookup, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ModItemModelsProvider(packOutput, existingFileHelper));
+        generator.addProvider(event.includeServer(), new ModBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
     }
 }

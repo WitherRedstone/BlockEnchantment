@@ -6,6 +6,7 @@ import com.chinaex123.block_enchantment.init.BEEnchantments;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EnchantmentTagsProvider;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +21,16 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+        // ==================== 原版 ====================
+        /* 诅咒附魔 */
+        tag(EnchantmentTags.CURSE);
+
+        // ==================== 模组 ====================
+        tag(BEEnchantmentTags.TREASURE)
+                .add(BEEnchantments.INDESTRUCTIBLE)
+                .add(BEEnchantments.GLOWLESS);
+
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
                 .add(BEEnchantments.GLOWLESS)

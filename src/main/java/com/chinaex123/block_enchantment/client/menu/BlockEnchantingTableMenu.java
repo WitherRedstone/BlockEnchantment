@@ -233,8 +233,12 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
         level = Mth.clamp(Math.round(level + level * variance), 1, Integer.MAX_VALUE);
 
         HolderSet<Enchantment> available = optional.get();
+        boolean allowTreasure = BECommonConfig.ALLOW_TREASURE_ENCHANTMENTS.get();
         int minimumCost = Integer.MAX_VALUE;
         for (Holder<Enchantment> holder : available) {
+            if (!allowTreasure && holder.is(BEEnchantmentTags.TREASURE)) {
+                continue;
+            }
             Enchantment enchantment = holder.value();
             minimumCost = Math.min(minimumCost, enchantment.getMinCost(enchantment.getMinLevel()));
         }
@@ -265,7 +269,11 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
 
     private List<EnchantmentInstance> getAvailableEnchantmentResults(int level, HolderSet<Enchantment> candidates) {
         List<EnchantmentInstance> result = Lists.newArrayList();
+        boolean allowTreasure = BECommonConfig.ALLOW_TREASURE_ENCHANTMENTS.get();
         for (Holder<Enchantment> holder : candidates) {
+            if (!allowTreasure && holder.is(BEEnchantmentTags.TREASURE)) {
+                continue;
+            }
             Enchantment enchantment = holder.value();
             for (int enchantmentLevel = enchantment.getMaxLevel(); enchantmentLevel >= enchantment.getMinLevel(); enchantmentLevel--) {
                 if (level >= enchantment.getMinCost(enchantmentLevel) && level <= enchantment.getMaxCost(enchantmentLevel)) {
