@@ -9,6 +9,7 @@
     "LevelMixin",
     "FallingBlockMixin",
     "FallingBlockEntityMixin",
+    "AnvilMenuMixin",
     "BlockCollisionsMixin",
     "BlockLightEngineMixin",
     "LightEngineMixin"

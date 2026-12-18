@@ -1,6 +1,7 @@
 package com.chinaex123.block_enchantment.client.menu;
 
 import com.chinaex123.block_enchantment.config.BECommonConfig;
+import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.init.BEBlock;
 import com.chinaex123.block_enchantment.init.BEEnchantmentTags;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
@@ -67,7 +68,7 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.enchantSlots, 0, 15, 47) {
             @Override
             public int getMaxStackSize() {
-                return 1;
+                return BEEnchantmentHelper.MAX_ENCHANT_STACK;
             }
 
             @Override
@@ -172,20 +173,21 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
             ItemStack itemstack = this.enchantSlots.getItem(0);
             ItemStack lapis = this.enchantSlots.getItem(1);
             int levelCost = id + 1;
-            if ((lapis.isEmpty() || lapis.getCount() < levelCost) && !player.hasInfiniteMaterials()) {
+            int totalCost = levelCost * this.getCostMultiplier();
+            if ((lapis.isEmpty() || lapis.getCount() < totalCost) && !player.hasInfiniteMaterials()) {
                 return false;
             }
             if (this.costs[id] <= 0
                     || itemstack.isEmpty()
                     || !isUnenchantedBlock(itemstack)
-                    || (player.experienceLevel < levelCost || player.experienceLevel < this.costs[id]) && !player.getAbilities().instabuild) {
+                    || (player.experienceLevel < totalCost || player.experienceLevel < this.costs[id]) && !player.getAbilities().instabuild) {
                 return false;
             }
 
             this.access.execute((level, pos) -> {
                 List<EnchantmentInstance> list = this.getEnchantmentList(level.registryAccess(), itemstack, id, this.costs[id]);
                 if (!list.isEmpty()) {
-                    player.onEnchantmentPerformed(itemstack, levelCost);
+                    player.onEnchantmentPerformed(itemstack, totalCost);
                     ItemStack enchanted = itemstack.copy();
                     for (EnchantmentInstance instance : list) {
                         enchanted.enchant(instance.enchantment, instance.level);
@@ -197,7 +199,7 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
                     this.enchantSlots.setItem(0, enchanted);
                     net.neoforged.neoforge.common.CommonHooks.onPlayerEnchantItem(player, enchanted, list);
 
-                    lapis.consume(levelCost, player);
+                    lapis.consume(totalCost, player);
                     if (lapis.isEmpty()) {
                         this.enchantSlots.setItem(1, ItemStack.EMPTY);
                     }
@@ -290,6 +292,11 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
         return stack.isEmpty() ? 0 : stack.getCount();
     }
 
+    public int getCostMultiplier() {
+        ItemStack stack = this.enchantSlots.getItem(0);
+        return stack.isEmpty() ? 1 : stack.getCount();
+    }
+
     public int getEnchantmentSeed() {
         return this.enchantmentSeed.get();
     }
@@ -325,12 +332,12 @@ public class BlockEnchantingTableMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else {
-                if (this.slots.get(0).hasItem() || !this.slots.get(0).mayPlace(itemstack1)) {
+                if (!this.slots.getFirst().mayPlace(itemstack1)) {
                     return ItemStack.EMPTY;
                 }
-                ItemStack single = itemstack1.copyWithCount(1);
-                itemstack1.shrink(1);
-                this.slots.get(0).setByPlayer(single);
+                if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
+                    return ItemStack.EMPTY;
+                }
             }
 
             if (itemstack1.isEmpty()) {

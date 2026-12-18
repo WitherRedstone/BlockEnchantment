@@ -96,12 +96,21 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
         EnchantmentNames.getInstance().initSeed((long) this.menu.getEnchantmentSeed());
 
         int lapis = this.menu.getGoldCount();
+        int costMultiplier = this.menu.getCostMultiplier();
         boolean creative = this.minecraft != null && this.minecraft.player != null && this.minecraft.player.getAbilities().instabuild;
 
         for (int slot = 0; slot < 3; slot++) {
             int cost = this.menu.costs[slot];
+            int actualCost = (slot + 1) * costMultiplier;
             boolean hasOffer = cost > 0 && this.menu.enchantClue[slot] != -1;
-            boolean affordable = hasOffer && (creative || (lapis >= slot + 1 && this.minecraft.player.experienceLevel >= cost));
+            boolean affordable = false;
+            if (this.minecraft != null) {
+                if (this.minecraft.player != null) {
+                    affordable = hasOffer && (creative || (lapis >= actualCost
+                            && this.minecraft.player.experienceLevel >= cost
+                            && this.minecraft.player.experienceLevel >= actualCost));
+                }
+            }
             boolean hovered = this.isHovering(59, 14 + 19 * slot, 110, 19, mouseX, mouseY);
 
             int rowY = top + ENCHANTMENT_ROW_Y[slot];
@@ -204,7 +213,9 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
             if (this.minecraft != null && this.minecraft.player != null
                     && dx >= 0.0 && dy >= 0.0 && dx < 110.0 && dy < 19.0
                     && this.menu.clickMenuButton(this.minecraft.player, slot)) {
-                this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, slot);
+                if (this.minecraft.gameMode != null) {
+                    this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, slot);
+                }
                 return true;
             }
         }
@@ -219,18 +230,24 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
 
         boolean creative = false;
         if (this.minecraft != null) {
-            creative = this.minecraft.player.getAbilities().instabuild;
+            if (this.minecraft.player != null) {
+                creative = this.minecraft.player.getAbilities().instabuild;
+            }
         }
         int lapis = this.menu.getGoldCount();
+        int costMultiplier = this.menu.getCostMultiplier();
 
         for (int slot = 0; slot < 3; slot++) {
             int cost = this.menu.costs[slot];
-            Optional<Holder.Reference<Enchantment>> optional = this.minecraft.level
-                    .registryAccess()
-                    .registryOrThrow(Registries.ENCHANTMENT)
-                    .getHolder(this.menu.enchantClue[slot]);
+            Optional<Holder.Reference<Enchantment>> optional = null;
+            if (this.minecraft.level != null) {
+                optional = this.minecraft.level
+                        .registryAccess()
+                        .registryOrThrow(Registries.ENCHANTMENT)
+                        .getHolder(this.menu.enchantClue[slot]);
+            }
             int level = this.menu.levelClue[slot];
-            int requiredLapis = slot + 1;
+            int actualCost = (slot + 1) * costMultiplier;
 
             if (this.isHovering(59, 14 + 19 * slot, 110, 17, mouseX, mouseY) && cost > 0 && this.menu.enchantClue[slot] != -1) {
                 List<Component> tooltip = Lists.newArrayList();
@@ -240,14 +257,15 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
                     if (this.minecraft.player.experienceLevel < cost) {
                         tooltip.add(Component.translatable("container.enchant.level.requirement", cost).withStyle(ChatFormatting.RED));
                     } else {
-                        MutableComponent lapisText = requiredLapis == 1
+                        MutableComponent lapisText = actualCost == 1
                                 ? Component.translatable("container.enchant.lapis.one")
-                                : Component.translatable("container.enchant.lapis.many", requiredLapis);
-                        tooltip.add(lapisText.withStyle(lapis >= requiredLapis ? ChatFormatting.GRAY : ChatFormatting.RED));
-                        MutableComponent levelText = requiredLapis == 1
+                                : Component.translatable("container.enchant.lapis.many", actualCost);
+                        tooltip.add(lapisText.withStyle(lapis >= actualCost ? ChatFormatting.GRAY : ChatFormatting.RED));
+                        MutableComponent levelText = actualCost == 1
                                 ? Component.translatable("container.enchant.level.one")
-                                : Component.translatable("container.enchant.level.many", requiredLapis);
-                        tooltip.add(levelText.withStyle(ChatFormatting.GRAY));
+                                : Component.translatable("container.enchant.level.many", actualCost);
+                        tooltip.add(levelText.withStyle(this.minecraft.player.experienceLevel >= actualCost
+                                ? ChatFormatting.GRAY : ChatFormatting.RED));
                     }
                 }
                 guiGraphics.renderComponentTooltip(this.font, tooltip, mouseX, mouseY);
