@@ -1,17 +1,13 @@
 package com.chinaex123.block_enchantment.mixin;
 
-import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
-import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.chinaex123.block_enchantment.util.BEEnchantmentUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -44,7 +40,7 @@ public abstract class FallingBlockEntityMixin {
         if (entry == null || entry.block() != state.getBlock()) {
             return;
         }
-        CompoundTag tag = BlockEnchantmentData.saveEnchantments(entry.enchantments());
+        CompoundTag tag = BEEnchantmentUtil.saveEnchantments(entry.enchantments());
         if (!tag.isEmpty()) {
             entity.getPersistentData().put(ENCHANTMENTS_TAG, tag);
         }
@@ -83,15 +79,7 @@ public abstract class FallingBlockEntityMixin {
         if (!stack.isEmpty() && self.level() instanceof ServerLevel serverLevel) {
             BlockEnchantmentData.Entry entry = BE$readEnchantments(serverLevel, self, self.getBlockState().getBlock());
             if (entry != null) {
-                ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(
-                        stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
-                for (Holder<Enchantment> holder : entry.enchantments().keySet()) {
-                    enchantments.set(holder, entry.enchantments().getLevel(holder));
-                }
-                stack.set(DataComponents.ENCHANTMENTS, enchantments.toImmutable());
-                if (BEEnchantmentHelper.has(entry.enchantments(), BEEnchantments.GLOWLESS)) {
-                    stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
-                }
+                BEEnchantmentUtil.applyEnchantments(stack, entry.enchantments());
             }
         }
         return self.spawnAtLocation(stack);
@@ -106,7 +94,7 @@ public abstract class FallingBlockEntityMixin {
         if (tag.isEmpty()) {
             return null;
         }
-        ItemEnchantments enchantments = BlockEnchantmentData.loadEnchantments(level.registryAccess(), tag);
+        ItemEnchantments enchantments = BEEnchantmentUtil.loadEnchantments(level.registryAccess(), tag);
         if (enchantments.isEmpty()) {
             return null;
         }

@@ -5,6 +5,7 @@ import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
 import com.chinaex123.block_enchantment.network.BENetwork;
+import com.chinaex123.block_enchantment.util.BEEnchantmentUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -94,15 +95,7 @@ public final class BEBlockEvents {
         if (preserve) {
             ItemStack dropped = new ItemStack(state.getBlock());
             if (!dropped.isEmpty()) {
-                ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(
-                        dropped.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
-                for (var holder : entry.enchantments().keySet()) {
-                    enchantments.set(holder, entry.enchantments().getLevel(holder));
-                }
-                dropped.set(DataComponents.ENCHANTMENTS, enchantments.toImmutable());
-                if (BEEnchantmentHelper.has(entry.enchantments(), BEEnchantments.GLOWLESS)) {
-                    dropped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
-                }
+                BEEnchantmentUtil.applyEnchantments(dropped, entry.enchantments());
                 List<ItemEntity> drops = event.getDrops();
                 // 精准采集只掉方块本身：清空原版替身掉落（如石头掉圆石）及其他副产物
                 drops.clear();

@@ -1,17 +1,13 @@
 package com.chinaex123.block_enchantment.enchantment;
 
 import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.chinaex123.block_enchantment.util.BEEnergySnapshot;
+import com.chinaex123.block_enchantment.util.BEMachineInventory;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -26,7 +22,6 @@ public final class BEMachineEffects {
     public static final float DAYSTRIDE_NIGHT_PER_LEVEL = 0.04F;
 
     private static final Map<BlockEntity, Float> DAYSTRIDE_PROGRESS = new WeakHashMap<>();
-    private static final Map<BlockEntity, Float> FRUGAL_ENERGY_CREDIT = new WeakHashMap<>();
 
     public static float frugalReduction(int level) {
         return level <= 0
@@ -67,15 +62,15 @@ public final class BEMachineEffects {
         }
 
         boolean needsInventory = bountyLevel > 0 || richLevel > 0 || autoEject;
-        BEOutputBonuses.MachineInventory inventory = needsInventory
-                ? BEOutputBonuses.MachineInventory.of(level, pos, blockEntity)
+        BEMachineInventory inventory = needsInventory
+                ? BEMachineInventory.of(level, pos, blockEntity)
                 : null;
         if (inventory != null && (bountyLevel > 0 || richLevel > 0)) {
             inventory.capture();
         }
-        EnergySnapshot energy = frugalLevel > 0 ? EnergySnapshot.capture(level, pos) : null;
+        BEEnergySnapshot energy = frugalLevel > 0 ? BEEnergySnapshot.capture(level, pos) : null;
         if (frugalLevel <= 0) {
-            FRUGAL_ENERGY_CREDIT.remove(blockEntity);
+            BEEnergySnapshot.clear(blockEntity);
         }
 
         int extraTicks = 0;
@@ -92,7 +87,7 @@ public final class BEMachineEffects {
 
         if (blockEntity.isRemoved()) {
             DAYSTRIDE_PROGRESS.remove(blockEntity);
-            FRUGAL_ENERGY_CREDIT.remove(blockEntity);
+            BEEnergySnapshot.clear(blockEntity);
             return;
         }
         if (energy != null) {
@@ -133,103 +128,5 @@ public final class BEMachineEffects {
             return false;
         }
         return Math.floorMod(level.getDayTime(), 24000L) < 12000L;
-    }
-
-    private record NeighborEnergy(IEnergyStorage storage, int before) {
-    }
-
-    private static final class EnergySnapshot {
-        private final IEnergyStorage storage;
-        private final int before;
-        private final List<NeighborEnergy> neighbors;
-
-        private EnergySnapshot(IEnergyStorage storage, int before, List<NeighborEnergy> neighbors) {
-            this.storage = storage;
-            this.before = before;
-            this.neighbors = neighbors;
-        }
-
-        @Nullable
-        static EnergySnapshot capture(ServerLevel level, BlockPos pos) {
-            IEnergyStorage storage = findEnergyStorage(level, pos);
-            if (storage == null) {
-                return null;
-            }
-            List<NeighborEnergy> neighbors = new ArrayList<>(Direction.values().length);
-            for (Direction direction : Direction.values()) {
-                BlockPos neighborPos = pos.relative(direction);
-                if (!level.isLoaded(neighborPos)) {
-                    continue;
-                }
-                IEnergyStorage neighbor = level.getCapability(
-                        Capabilities.EnergyStorage.BLOCK, neighborPos, direction.getOpposite());
-                if (neighbor == null) {
-                    neighbor = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, null);
-                }
-                if (neighbor != null && neighbor != storage) {
-                    neighbors.add(new NeighborEnergy(neighbor, neighbor.getEnergyStored()));
-                }
-            }
-            return new EnergySnapshot(storage, storage.getEnergyStored(), neighbors);
-        }
-
-        void refund(BlockEntity blockEntity, float reduction) {
-            if (reduction <= 0.0F) {
-                return;
-            }
-            int consumed = this.before - this.storage.getEnergyStored();
-            if (consumed <= 0) {
-                return;
-            }
-            int neighborGain = 0;
-            for (NeighborEnergy neighbor : this.neighbors) {
-                int gain = neighbor.storage().getEnergyStored() - neighbor.before();
-                if (gain > 0) {
-                    neighborGain += gain;
-                }
-            }
-            int internalConsumed = consumed - neighborGain;
-            if (internalConsumed <= 0) {
-                return;
-            }
-            float credit = FRUGAL_ENERGY_CREDIT.getOrDefault(blockEntity, 0.0F) + internalConsumed * reduction;
-            int refund = (int) credit;
-            float remainder = credit - refund;
-            if (refund > 0) {
-                int accepted = this.storage.receiveEnergy(refund, false);
-                if (accepted <= 0) {
-                    remainder = 0.0F;
-                }
-            }
-            if (remainder < 1.0E-5F) {
-                FRUGAL_ENERGY_CREDIT.remove(blockEntity);
-            } else {
-                FRUGAL_ENERGY_CREDIT.put(blockEntity, remainder);
-            }
-        }
-
-        @Nullable
-        private static IEnergyStorage findEnergyStorage(ServerLevel level, BlockPos pos) {
-            IEnergyStorage fallback = null;
-            IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, null);
-            if (storage != null) {
-                if (storage.canReceive()) {
-                    return storage;
-                }
-                fallback = storage;
-            }
-            for (Direction direction : Direction.values()) {
-                storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, direction);
-                if (storage != null) {
-                    if (storage.canReceive()) {
-                        return storage;
-                    }
-                    if (fallback == null) {
-                        fallback = storage;
-                    }
-                }
-            }
-            return fallback;
-        }
     }
 }
