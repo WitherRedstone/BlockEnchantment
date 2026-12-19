@@ -1,6 +1,6 @@
 package com.chinaex123.block_enchantment.enchantment;
 
-import com.chinaex123.block_enchantment.BlockEnchantment;
+import com.chinaex123.block_enchantment.init.BEEnchantmentTags;
 import com.chinaex123.block_enchantment.init.BEItemTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -26,9 +26,7 @@ public final class BEEnchantmentHelper {
             return false;
         }
         for (Holder<Enchantment> holder : stored.keySet()) {
-            if (holder.unwrapKey()
-                    .map(key -> BlockEnchantment.MODID.equals(key.location().getNamespace()))
-                    .orElse(false)) {
+            if (holder.is(BEEnchantmentTags.BLOCK_ENCHANTABLE)) {
                 return true;
             }
         }

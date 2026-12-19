@@ -5,6 +5,7 @@ import com.chinaex123.block_enchantment.util.BEEnergySnapshot;
 import com.chinaex123.block_enchantment.util.BEMachineInventory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -21,7 +22,9 @@ public final class BEMachineEffects {
     public static final float DAYSTRIDE_NIGHT_BASE = 0.05F;
     public static final float DAYSTRIDE_NIGHT_PER_LEVEL = 0.04F;
 
-    private static final Map<BlockEntity, Float> DAYSTRIDE_PROGRESS = new WeakHashMap<>();
+    public static final float EFFICIENCY_SPEED_PER_LEVEL = 0.20F;
+
+    private static final Map<BlockEntity, Float> TICK_PROGRESS = new WeakHashMap<>();
 
     public static float frugalReduction(int level) {
         return level <= 0
@@ -39,6 +42,10 @@ public final class BEMachineEffects {
         return Math.clamp(speed, 0.0F, 1.0F);
     }
 
+    public static float efficiencySpeed(int level) {
+        return level <= 0 ? 0.0F : Math.min(1.0F, EFFICIENCY_SPEED_PER_LEVEL * level);
+    }
+
     public static void tickWithEnchantments(ServerLevel level, BlockPos pos, Runnable tick) {
         BlockEnchantmentData.Entry entry = BlockEnchantmentData.get(level).get(level, pos);
         if (entry == null) {
@@ -51,7 +58,9 @@ public final class BEMachineEffects {
         boolean autoEject = BEEnchantmentHelper.has(enchantments, BEEnchantments.AUTO_EJECT);
         int frugalLevel = BEEnchantmentHelper.level(enchantments, BEEnchantments.FRUGAL);
         int daystrideLevel = BEEnchantmentHelper.level(enchantments, BEEnchantments.DAYSTRIDE);
-        if (bountyLevel <= 0 && richLevel <= 0 && !autoEject && frugalLevel <= 0 && daystrideLevel <= 0) {
+        int efficiencyLevel = BEEnchantmentHelper.level(enchantments, Enchantments.EFFICIENCY);
+        if (bountyLevel <= 0 && richLevel <= 0 && !autoEject
+                && frugalLevel <= 0 && daystrideLevel <= 0 && efficiencyLevel <= 0) {
             tick.run();
             return;
         }
@@ -74,10 +83,17 @@ public final class BEMachineEffects {
         }
 
         int extraTicks = 0;
+        float tickSpeed = 0.0F;
         if (daystrideLevel > 0) {
-            extraTicks = consumeDaystrideTicks(blockEntity, daystrideSpeed(daystrideLevel, isDaytime(level)));
+            tickSpeed += daystrideSpeed(daystrideLevel, isDaytime(level));
+        }
+        if (efficiencyLevel > 0) {
+            tickSpeed += efficiencySpeed(efficiencyLevel);
+        }
+        if (tickSpeed > 0.0F) {
+            extraTicks = consumeTickProgress(blockEntity, Math.min(1.0F, tickSpeed));
         } else {
-            DAYSTRIDE_PROGRESS.remove(blockEntity);
+            TICK_PROGRESS.remove(blockEntity);
         }
 
         tick.run();
@@ -86,7 +102,7 @@ public final class BEMachineEffects {
         }
 
         if (blockEntity.isRemoved()) {
-            DAYSTRIDE_PROGRESS.remove(blockEntity);
+            TICK_PROGRESS.remove(blockEntity);
             BEEnergySnapshot.clear(blockEntity);
             return;
         }
@@ -107,18 +123,18 @@ public final class BEMachineEffects {
         }
     }
 
-    private static int consumeDaystrideTicks(BlockEntity blockEntity, float speed) {
+    private static int consumeTickProgress(BlockEntity blockEntity, float speed) {
         if (speed <= 0.0F) {
-            DAYSTRIDE_PROGRESS.remove(blockEntity);
+            TICK_PROGRESS.remove(blockEntity);
             return 0;
         }
-        float total = DAYSTRIDE_PROGRESS.getOrDefault(blockEntity, 0.0F) + speed;
+        float total = TICK_PROGRESS.getOrDefault(blockEntity, 0.0F) + speed;
         int ticks = (int) total;
         float remainder = total - ticks;
         if (remainder < 1.0E-5F) {
-            DAYSTRIDE_PROGRESS.remove(blockEntity);
+            TICK_PROGRESS.remove(blockEntity);
         } else {
-            DAYSTRIDE_PROGRESS.put(blockEntity, remainder);
+            TICK_PROGRESS.put(blockEntity, remainder);
         }
         return ticks;
     }

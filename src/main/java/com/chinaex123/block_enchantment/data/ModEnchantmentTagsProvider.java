@@ -34,17 +34,27 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.RICH_SMELTING);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
+                // ==================== 宝藏 ====================
                 .add(BEEnchantments.INDESTRUCTIBLE)
                 .add(BEEnchantments.GLOWLESS)
+                .add(BEEnchantments.PHASE)
+                .add(BEEnchantments.RICH_SMELTING)
+                // ==================== 常见 ====================
                 .add(BEEnchantments.FIREPROOF)
                 .add(BEEnchantments.BLAST_WARD)
-                .add(BEEnchantments.PHASE)
                 .add(BEEnchantments.BOUNTY)
-                .add(BEEnchantments.RICH_SMELTING)
                 .add(BEEnchantments.AUTO_EJECT)
                 .add(BEEnchantments.FRUGAL)
                 .add(BEEnchantments.DAYSTRIDE)
                 .add(BEEnchantments.SELFLIGHT)
+                .add(BEEnchantments.MAGNET)
+                .add(BEEnchantments.SORTER)
+                .add(BEEnchantments.RETENTION)
+                // ==================== 原版 ====================
+                .add(Enchantments.EFFICIENCY)
+                .add(Enchantments.UNBREAKING)
+                .add(Enchantments.THORNS)
+                .add(Enchantments.FIRE_ASPECT)
                 .add(Enchantments.SILK_TOUCH);
     }
 }

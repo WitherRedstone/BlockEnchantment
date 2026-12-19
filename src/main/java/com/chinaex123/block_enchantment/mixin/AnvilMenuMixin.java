@@ -1,11 +1,14 @@
 package com.chinaex123.block_enchantment.mixin;
 
 import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
+import com.chinaex123.block_enchantment.init.BEEnchantmentTags;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -54,6 +57,21 @@ public abstract class AnvilMenuMixin {
             }
         }
         return count;
+    }
+
+    @WrapOperation(
+            method = "createResult",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/item/ItemStack;supportsEnchantment(Lnet/minecraft/core/Holder;)Z"
+            )
+    )
+    private boolean BE$allowVanillaBookOnBlock(ItemStack stack, Holder<Enchantment> enchantment, Operation<Boolean> original) {
+        if (original.call(stack, enchantment)) {
+            return true;
+        }
+        return BEEnchantmentHelper.isEnchantableBlock(stack)
+                && enchantment.is(BEEnchantmentTags.BLOCK_ENCHANTABLE);
     }
 
     @Inject(method = "createResult", at = @At("RETURN"))

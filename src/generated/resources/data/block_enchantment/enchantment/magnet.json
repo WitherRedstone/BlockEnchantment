@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "color": "#FFAA00",
+    "translate": "enchantment.block_enchantment.magnet"
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "primary_items": "#block_enchantment:enchantable_blocks",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#block_enchantment:enchantable_blocks",
+  "weight": 3
+}

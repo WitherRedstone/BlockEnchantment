@@ -3,9 +3,11 @@ package com.chinaex123.block_enchantment.mixin;
 import com.chinaex123.block_enchantment.enchantment.BEEffects;
 import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
+import com.chinaex123.block_enchantment.util.BEBlockEffectUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -42,6 +44,14 @@ public abstract class EntityMixin {
         if (self instanceof ItemEntity item
                 && BEEnchantmentHelper.has(item.getItem(), BEEnchantments.INDESTRUCTIBLE)) {
             ci.cancel();
+        }
+    }
+
+    @Inject(method = "baseTick", at = @At("TAIL"))
+    private void BE$thornsContactDamage(CallbackInfo ci) {
+        Entity self = (Entity) (Object) this;
+        if (self instanceof LivingEntity living) {
+            BEBlockEffectUtil.applyThornsContact(living);
         }
     }
 

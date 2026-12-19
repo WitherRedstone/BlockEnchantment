@@ -9,6 +9,7 @@ import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -42,6 +43,15 @@ public interface BECreativeModeTabs {
         addEnchantmentBook(parameters, output, BEEnchantments.AUTO_EJECT);
         addEnchantmentBook(parameters, output, BEEnchantments.FRUGAL);
         addEnchantmentBook(parameters, output, BEEnchantments.DAYSTRIDE);
+        addEnchantmentBook(parameters, output, BEEnchantments.MAGNET);
+        addEnchantmentBook(parameters, output, BEEnchantments.SORTER);
+        addEnchantmentBook(parameters, output, BEEnchantments.RETENTION);
+
+        // ==================== 原版 ====================
+        addEnchantmentBook(parameters, output, Enchantments.EFFICIENCY);
+        addEnchantmentBook(parameters, output, Enchantments.UNBREAKING);
+        addEnchantmentBook(parameters, output, Enchantments.THORNS);
+        addEnchantmentBook(parameters, output, Enchantments.FIRE_ASPECT);
     }
 
     private static void addEnchantmentBook(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output, ResourceKey<Enchantment> key) {

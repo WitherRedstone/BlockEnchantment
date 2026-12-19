@@ -57,6 +57,10 @@ public final class BlockEnchantmentData extends SavedData {
         return this.entries.get(pos);
     }
 
+    public boolean isEmpty() {
+        return this.entries.isEmpty();
+    }
+
     public void put(ServerLevel level, BlockPos pos, Block block, ItemEnchantments enchantments) {
         if (enchantments.isEmpty()) {
             this.remove(level, pos);
@@ -115,6 +119,16 @@ public final class BlockEnchantmentData extends SavedData {
             int flags = BEEffects.flags(entry.getValue().enchantments());
             if (flags != 0) {
                 positions.put(entry.getKey().immutable(), flags);
+            }
+        }
+        return positions;
+    }
+
+    public Set<BlockPos> positionsWith(ResourceKey<Enchantment> key) {
+        Set<BlockPos> positions = new HashSet<>();
+        for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
+            if (BEEnchantmentHelper.has(entry.getValue().enchantments(), key)) {
+                positions.add(entry.getKey());
             }
         }
         return positions;

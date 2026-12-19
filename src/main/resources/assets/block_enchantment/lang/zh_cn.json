@@ -26,5 +26,12 @@
   "enchantment.block_enchantment.daystride.desc": "附魔方块在白天加速运转，夜晚效果减弱。",
   "enchantment.block_enchantment.selflight": "自明",
   "enchantment.block_enchantment.selflight.desc": "附魔方块会发出最高等级的光。",
-  "container.block_enchantment.anvil.too_many_blocks": "超出数量：最多附魔 4 个方块"
+  "enchantment.block_enchantment.magnet": "吸附",
+  "enchantment.block_enchantment.magnet.desc": "附魔方块容器会吸引附近的掉落物进入自身。",
+  "enchantment.block_enchantment.sorter": "分拣",
+  "enchantment.block_enchantment.sorter.desc": "附魔方块容器只接收与左上角第一格相同类型的物品。",
+  "enchantment.block_enchantment.retention": "锁存",
+  "enchantment.block_enchantment.retention.desc": "附魔方块容器被破坏时，内部物品会保存在掉落的方块中。",
+  "container.block_enchantment.anvil.too_many_blocks": "超出数量：最多附魔 4 个方块",
+  "death.attack.block_enchantment.thorns": "%1$s被荆棘方块刺死了"
 }

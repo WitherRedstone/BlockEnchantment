@@ -20,6 +20,12 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> FRUGAL = key("frugal");
     /** 昼行：附魔方块在白天运转加速，夜晚效果减弱。 */
     ResourceKey<Enchantment> DAYSTRIDE = key("daystride");
+    /** 吸附：附魔方块容器吸引附近的掉落物进入自身。 */
+    ResourceKey<Enchantment> MAGNET = key("magnet");
+    /** 分拣：附魔方块容器只接收与左上角第一格相同类型的物品。 */
+    ResourceKey<Enchantment> SORTER = key("sorter");
+    /** 锁存：附魔方块容器被破坏时内部物品保存在掉落物中。 */
+    ResourceKey<Enchantment> RETENTION = key("retention");
     /** 增产：附魔方块产出时有概率额外产出。 */
     ResourceKey<Enchantment> BOUNTY = key("bounty");
 

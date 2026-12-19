@@ -11,6 +11,13 @@
     "block_enchantment:frugal",
     "block_enchantment:daystride",
     "block_enchantment:selflight",
+    "block_enchantment:magnet",
+    "block_enchantment:sorter",
+    "block_enchantment:retention",
+    "minecraft:efficiency",
+    "minecraft:unbreaking",
+    "minecraft:thorns",
+    "minecraft:fire_aspect",
     "minecraft:silk_touch"
   ]
 }

@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 public final class BEMachineInventory {
@@ -160,7 +159,7 @@ public final class BEMachineInventory {
                 }
                 IItemHandler neighbor = findItemHandler(level, neighborPos, direction.getOpposite());
                 if (neighbor != null) {
-                    remainder = ItemHandlerHelper.insertItemStacked(neighbor, remainder, false);
+                    remainder = BESorterUtil.insertSorted(level, neighborPos, neighbor, remainder);
                 }
             }
             int moved = available - remainder.getCount();

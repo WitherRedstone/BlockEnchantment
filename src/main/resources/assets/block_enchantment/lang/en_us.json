@@ -15,5 +15,12 @@
   "enchantment.block_enchantment.frugal": "Frugal",
   "enchantment.block_enchantment.daystride": "Daystride",
   "enchantment.block_enchantment.selflight": "Selflight",
-  "container.block_enchantment.anvil.too_many_blocks": "Too many blocks: up to 4 can be enchanted"
+  "enchantment.block_enchantment.magnet": "Magnet",
+  "enchantment.block_enchantment.magnet.desc": "Enchanted block containers pull nearby dropped items into themselves.",
+  "enchantment.block_enchantment.sorter": "Sorter",
+  "enchantment.block_enchantment.sorter.desc": "Enchanted block containers only accept items matching the top-left slot.",
+  "enchantment.block_enchantment.retention": "Retention",
+  "enchantment.block_enchantment.retention.desc": "Items inside an enchanted block container are kept in its dropped item when broken.",
+  "container.block_enchantment.anvil.too_many_blocks": "Too many blocks: up to 4 can be enchanted",
+  "death.attack.block_enchantment.thorns": "%1$s was pricked to death by a thorny block"
 }

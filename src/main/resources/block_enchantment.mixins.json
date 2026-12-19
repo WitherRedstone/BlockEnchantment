@@ -5,6 +5,7 @@
   "mixins": [
     "FireBlockMixin",
     "ItemEntityMixin",
+    "ItemMixin",
     "EntityMixin",
     "LevelMixin",
     "FallingBlockMixin",
@@ -13,6 +14,9 @@
     "BlockCollisionsMixin",
     "BlockLightEngineMixin",
     "LightEngineMixin",
+    "DamageSourceMixin",
+    "ContainersMixin",
+    "HopperBlockEntityMixin",
     "AbstractFurnaceBlockEntityMixin",
     "BrewingStandBlockEntityMixin"
   ],
@@ -20,7 +24,8 @@
     "client.RenderChunkRegionMixin",
     "client.ClientLevelBlockStateMixin",
     "client.EntityRenderDispatcherMixin",
-    "client.AnvilScreenMixin"
+    "client.AnvilScreenMixin",
+    "client.ItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
