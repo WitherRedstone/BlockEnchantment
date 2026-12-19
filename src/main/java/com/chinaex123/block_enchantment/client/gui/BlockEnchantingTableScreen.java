@@ -1,6 +1,7 @@
 package com.chinaex123.block_enchantment.client.gui;
 
 import com.chinaex123.block_enchantment.BlockEnchantment;
+import com.chinaex123.block_enchantment.client.BEEnchantmentDescriptions;
 import com.chinaex123.block_enchantment.client.menu.BlockEnchantingTableMenu;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.platform.Lighting;
@@ -249,6 +250,12 @@ public class BlockEnchantingTableScreen extends AbstractContainerScreen<BlockEnc
             if (this.isHovering(59, 14 + 19 * slot, 110, 17, mouseX, mouseY) && cost > 0 && this.menu.enchantClue[slot] != -1) {
                 List<Component> tooltip = Lists.newArrayList();
                 tooltip.add(Component.translatable("container.enchant.clue", optional.isEmpty() ? "" : Enchantment.getFullname(optional.get(), level)).withStyle(ChatFormatting.WHITE));
+                if (optional.isPresent() && BEEnchantmentDescriptions.isEnabled()) {
+                    Component desc = BEEnchantmentDescriptions.description(optional.get());
+                    if (desc != null) {
+                        tooltip.add(desc);
+                    }
+                }
                 if (!creative) {
                     tooltip.add(CommonComponents.EMPTY);
                     if (this.minecraft.player.experienceLevel < cost) {

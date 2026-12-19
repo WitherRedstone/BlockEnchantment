@@ -6,6 +6,7 @@ public final class BECommonConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.IntValue MAX_ENCHANTMENTS_PER_OPERATION;
     public static final ModConfigSpec.BooleanValue ALLOW_TREASURE_ENCHANTMENTS;
+    public static final ModConfigSpec.BooleanValue SHOW_ENCHANTMENT_DESCRIPTIONS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -19,6 +20,10 @@ public final class BECommonConfig {
                 .comment("是否允许宝藏附魔出现在方块附魔台中。")
                 .comment("Whether treasure enchantments can appear in the block enchanting table.")
                 .define("allowTreasureEnchantments", false);
+        SHOW_ENCHANTMENT_DESCRIPTIONS = builder
+                .comment("是否在附魔台选项提示与物品提示中显示附魔的 .desc 说明。")
+                .comment("Whether to show enchantment descriptions from .desc keys in the enchanting table tooltip and item tooltips.")
+                .define("showEnchantmentDescriptions", true);
         builder.pop();
 
         SPEC = builder.build();

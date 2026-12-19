@@ -7,7 +7,7 @@
   "enchantment.block_enchantment.indestructible": "不毁",
   "enchantment.block_enchantment.indestructible.desc": "附魔方块完全无法被破坏。",
   "enchantment.block_enchantment.glowless": "消光",
-  "enchantment.block_enchantment.glowless.desc": "附魔方块完全无法被破坏。",
+  "enchantment.block_enchantment.glowless.desc": "移除附魔方块的附魔光效。",
   "enchantment.block_enchantment.fireproof": "防火",
   "enchantment.block_enchantment.fireproof.desc": "附魔方块不会被火焰烧毁。",
   "enchantment.block_enchantment.blast_ward": "抗爆",

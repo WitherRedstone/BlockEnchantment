@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(modid = BlockEnchantment.MODID, value = Dist.CLIENT)
 public final class BEClientEvents {
@@ -33,6 +34,11 @@ public final class BEClientEvents {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         BEPhaseState.tick();
+    }
+
+    @SubscribeEvent
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        BEEnchantmentDescriptions.addToTooltip(event.getToolTip(), event.getItemStack());
     }
 
     @SubscribeEvent
