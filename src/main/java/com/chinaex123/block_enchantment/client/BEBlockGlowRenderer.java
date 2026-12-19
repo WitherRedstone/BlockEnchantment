@@ -77,7 +77,8 @@ public final class BEBlockGlowRenderer {
                 continue;
             }
             BlockState state = minecraft.level.getBlockState(pos);
-            if (state.isAir() || isDuplicateDoubleChest(minecraft.level, pos, state, positions)) {
+            if (state.isAir() || BEPhantomState.isHidden(pos)
+                    || isDuplicateDoubleChest(minecraft.level, pos, state, positions)) {
                 continue;
             }
             BakedModel model = minecraft.getBlockRenderer().getBlockModel(state);

@@ -34,6 +34,7 @@ public final class BEClientEvents {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         BEPhaseState.tick();
+        BEPhantomState.tick();
     }
 
     @SubscribeEvent
@@ -46,5 +47,6 @@ public final class BEClientEvents {
         BEGlowClientCache.clear();
         BEEffectClientCache.clear();
         BEPhaseState.clear();
+        BEPhantomState.clear();
     }
 }

@@ -27,16 +27,15 @@ public final class BlockEnchantmentData extends SavedData {
     private static final String BLOCK_TAG = "block";
     private static final String ENCHANTMENTS_TAG = "enchantments";
     private static final long PENDING_TRANSFER_TTL = 2L;
+    private static final SavedData.Factory<BlockEnchantmentData> FACTORY =
+            new SavedData.Factory<>(BlockEnchantmentData::new, BlockEnchantmentData::load);
 
     private static final Map<ServerLevel, Map<Long, PendingTransfer>> PENDING_TRANSFERS = new WeakHashMap<>();
 
     private final Map<BlockPos, Entry> entries = new HashMap<>();
 
     public static BlockEnchantmentData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(BlockEnchantmentData::new, BlockEnchantmentData::load),
-                DATA_NAME
-        );
+        return level.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
     }
 
     public Entry get(ServerLevel level, BlockPos pos) {
@@ -194,6 +193,13 @@ public final class BlockEnchantmentData extends SavedData {
     private static void refreshLight(ServerLevel level, BlockPos pos, @Nullable Entry previous, @Nullable Entry next) {
         boolean was = previous != null && BEEnchantmentHelper.has(previous.enchantments(), BEEnchantments.SELFLIGHT);
         boolean is = next != null && BEEnchantmentHelper.has(next.enchantments(), BEEnchantments.SELFLIGHT);
+        boolean wasPhantom = previous != null && BEEnchantmentHelper.has(previous.enchantments(), BEEnchantments.PHANTOM);
+        boolean isPhantom = next != null && BEEnchantmentHelper.has(next.enchantments(), BEEnchantments.PHANTOM);
+        if (wasPhantom != isPhantom) {
+            var chunk = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+            chunk.getSkyLightSources().update(chunk, pos.getX() & 15, pos.getY(), pos.getZ() & 15);
+            level.getLightEngine().checkBlock(pos);
+        }
         if (was != is) {
             level.getLightEngine().checkBlock(pos);
         }

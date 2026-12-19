@@ -63,6 +63,20 @@ public final class BEEffectClientCache {
         return positions;
     }
 
+    public static Set<BlockPos> positions(ResourceKey<Level> dimension, int flag) {
+        Map<BlockPos, Integer> effects = EFFECTS.get(dimension);
+        if (effects == null) {
+            return Set.of();
+        }
+        Set<BlockPos> positions = new HashSet<>();
+        for (Map.Entry<BlockPos, Integer> entry : effects.entrySet()) {
+            if ((entry.getValue() & flag) != 0) {
+                positions.add(entry.getKey());
+            }
+        }
+        return positions;
+    }
+
     public static void clear() {
         EFFECTS.clear();
     }

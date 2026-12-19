@@ -20,6 +20,8 @@
   "enchantment.block_enchantment.solar_charge.desc": "附魔方块可利用太阳能充能或运转，但速度比正常慢50%。",
   "enchantment.block_enchantment.symbiosis": "共生",
   "enchantment.block_enchantment.symbiosis.desc": "在附魔方块上种植作物时，不定时推进一次生长进程。",
+  "enchantment.block_enchantment.phantom": "幻影",
+  "enchantment.block_enchantment.phantom.desc": "附魔方块对不持有当前方块的玩家不可见。",
   "enchantment.block_enchantment.phase": "穿行",
   "enchantment.block_enchantment.phase.desc": "只有玩家可以穿过附魔方块。",
   "enchantment.block_enchantment.bounty": "增产",

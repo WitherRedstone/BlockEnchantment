@@ -31,7 +31,8 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.INDESTRUCTIBLE)
                 .add(BEEnchantments.GLOWLESS)
                 .add(BEEnchantments.PHASE)
-                .add(BEEnchantments.RICH_SMELTING);
+                .add(BEEnchantments.RICH_SMELTING)
+                .add(BEEnchantments.PHANTOM);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 // ==================== 宝藏 ====================
@@ -46,6 +47,7 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.CONSERVATION)
                 .add(BEEnchantments.SOLAR_CHARGE)
                 .add(BEEnchantments.SYMBIOSIS)
+                .add(BEEnchantments.PHANTOM)
                 .add(BEEnchantments.BOUNTY)
                 .add(BEEnchantments.AUTO_EJECT)
                 .add(BEEnchantments.FRUGAL)

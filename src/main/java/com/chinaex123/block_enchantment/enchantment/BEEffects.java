@@ -15,6 +15,8 @@ public final class BEEffects {
     public static final int PHASE = 1;
     /** 自明：附魔方块会发出最高等级的光。 */
     public static final int SELFLIGHT = 2;
+    /** 幻影：附魔方块对不持有当前方块的玩家不可见。 */
+    public static final int PHANTOM = 4;
 
     public static int flags(ItemEnchantments enchantments) {
         int flags = 0;
@@ -23,6 +25,9 @@ public final class BEEffects {
         }
         if (BEEnchantmentHelper.has(enchantments, BEEnchantments.SELFLIGHT)) {
             flags |= SELFLIGHT;
+        }
+        if (BEEnchantmentHelper.has(enchantments, BEEnchantments.PHANTOM)) {
+            flags |= PHANTOM;
         }
         return flags;
     }

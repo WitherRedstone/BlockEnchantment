@@ -34,6 +34,7 @@ public interface BECreativeModeTabs {
         addEnchantmentBook(parameters, output, BEEnchantments.GLOWLESS);
         addEnchantmentBook(parameters, output, BEEnchantments.PHASE);
         addEnchantmentBook(parameters, output, BEEnchantments.RICH_SMELTING);
+        addEnchantmentBook(parameters, output, BEEnchantments.PHANTOM);
 
         // ==================== 常见 ====================
         addEnchantmentBook(parameters, output, BEEnchantments.FIREPROOF);

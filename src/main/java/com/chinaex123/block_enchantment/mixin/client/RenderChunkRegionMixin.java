@@ -1,5 +1,6 @@
 package com.chinaex123.block_enchantment.mixin.client;
 
+import com.chinaex123.block_enchantment.client.BEPhantomState;
 import com.chinaex123.block_enchantment.client.BEPhaseState;
 import net.minecraft.client.renderer.chunk.RenderChunkRegion;
 import net.minecraft.core.BlockPos;
@@ -15,7 +16,7 @@ public abstract class RenderChunkRegionMixin {
 
     @Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
     private void BE$hideOccupiedPhase(BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
-        if (BEPhaseState.isHidden(pos)) {
+        if (BEPhaseState.isHidden(pos) || BEPhantomState.isHidden(pos)) {
             cir.setReturnValue(Blocks.AIR.defaultBlockState());
         }
     }

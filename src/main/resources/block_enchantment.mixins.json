@@ -12,6 +12,7 @@
     "FallingBlockEntityMixin",
     "AnvilMenuMixin",
     "BlockCollisionsMixin",
+    "BlockStateBaseMixin",
     "BlockLightEngineMixin",
     "LightEngineMixin",
     "DamageSourceMixin",
@@ -27,7 +28,9 @@
     "client.ClientLevelBlockStateMixin",
     "client.EntityRenderDispatcherMixin",
     "client.AnvilScreenMixin",
-    "client.ItemRendererMixin"
+    "client.ItemRendererMixin",
+    "client.LevelRendererMixin",
+    "client.BlockRenderDispatcherMixin"
   ],
   "injectors": {
     "defaultRequire": 1

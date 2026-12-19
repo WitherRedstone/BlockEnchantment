@@ -18,7 +18,7 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> CONSERVATION = key("conservation");
     /** 日充：附魔方块可利用太阳能充能或运转。 */
     ResourceKey<Enchantment> SOLAR_CHARGE = key("solar_charge");
-    /** 共生：在附魔方块上种植作物时，不定时触发骨粉效果。 */
+    /** 共生：在附魔方块上种植作物时，不定时推进一次生长进程。 */
     ResourceKey<Enchantment> SYMBIOSIS = key("symbiosis");
     /** 自明：附魔方块会发出最高等级的光。 */
     ResourceKey<Enchantment> SELFLIGHT = key("selflight");
@@ -46,6 +46,8 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> PHASE = key("phase");
     /** 富熔炼：附魔方块产出时有概率三倍产出。 */
     ResourceKey<Enchantment> RICH_SMELTING = key("rich_smelting");
+    /** 幻影：附魔方块对不持有当前方块的玩家不可见。 */
+    ResourceKey<Enchantment> PHANTOM = key("phantom");
 
     static ResourceKey<Enchantment> key(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, BlockEnchantment.id(name));
