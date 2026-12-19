@@ -1,14 +1,72 @@
+# Block Enchantment
+
+Blocks can also be enchanted like equipment and each has its own special abilities.
+
+## How to Use
+
+- Place a Block Enchanting Table, put an unenchanted block item and lapis lazuli in it, then spend experience to roll enchantments. Bookshelves placed around the table raise the enchantment level available.
+- An enchanted block is active as soon as it is placed in the world. Breaking it drops the block as an enchanted block item, so it can be carried and placed again without losing its enchantments.
+- Enchantments fall into three groups: Common (rolled at the Block Enchanting Table), Treasure (never offered at the table, obtained only through special means) and Curse (comes with a price or a drawback).
+- Machine enchantments work on vanilla furnaces, smokers, blast furnaces and brewing stands, as well as compatible machines from other mods.
+- Hover over an enchanted block item to see gray enchantment descriptions. This can be turned off with the `showEnchantmentDescriptions` config option (enabled by default).
+
+## Enchantments
+
+### Treasure
+
+- Indestructible: Enchanted blocks cannot be destroyed.
+- Glowless: Removes the enchantment glint from enchanted blocks.
+- Phase: Only players can pass through enchanted blocks.
+- Rich Smelting: Enchanted blocks have a chance to triple their output.
+
+### Common
+
+- Magnet: Enchanted block containers pull nearby dropped items into themselves.
+- Sorter: Enchanted block containers only accept items matching the top-left slot.
+- Retention: Items inside an enchanted block container are kept in its dropped item when broken.
+- Fireproof: Enchanted blocks cannot be destroyed by fire.
+- Blast Ward: Enchanted blocks cannot be destroyed by explosions.
+- Selflight: Enchanted blocks emit maximum light.
+- Bounty: Enchanted blocks have a chance to produce extra output.
+- Auto Eject: Output from enchanted blocks is automatically ejected into adjacent containers.
+- Frugal: Enchanted blocks consume less fuel or FE.
+- Daystride: Enchanted blocks run faster during the day and slower at night.
+- Triple Blast: The explosion radius of enchanted TNT is tripled.
+- Conservation: Enchanted blocks have a chance to conserve resources they consume.
+- Solar Charge: Enchanted blocks can use solar energy to charge or operate, but at 50% slower speed.
+- Symbiosis: Crops planted on enchanted blocks occasionally advance one growth stage.
+- Phantom: The enchanted block is invisible to players not holding it.
+
+### Curse
+
+- Booby Trap: Approaching the enchanted block triggers a TNT explosion.
+- Blasting: Breaking the enchanted block triggers a TNT explosion.
+- Collapse: Breaking the enchanted block applies a random harmful effect to nearby creatures.
+- Scramble: Breaking the enchanted block randomly teleports the miner.
+- Hunger: The enchanted block slowly drains the hunger of nearby players.
+- Toll: Passing by the enchanted block deducts a small amount of experience from players.
+
+### Vanilla Enchantments
+
+- Silk Touch: Enchanted blocks keep their enchantments when mined.
+- Efficiency: Block machines operate faster.
+- Unbreaking: Mining enchanted blocks does not consume tool durability.
+- Thorns: Creatures that touch or mine enchanted blocks take damage.
+- Fire Aspect: Breaking an enchanted block ignites nearby creatures.
+
+---
+
 # 方块附魔 | Block Enchantment
 
-为 Minecraft 1.21.1（NeoForge）添加方块附魔：方块也能像装备一样附魔，并拥有各自的特殊能力。
+方块也能像装备一样附魔，并拥有各自的特殊能力。
 
 ## 玩法
 
-- 使用方块附魔台给方块附魔：放入未附魔的方块物品与青金石，消耗经验抽取附魔，周围书架数量影响附魔等级。
-- 附魔方块放置后即生效并带有附魔光效，被破坏时掉回带附魔的方块物品。
-- 附魔分为常见附魔、宝藏附魔（不在附魔台出现）与诅咒附魔（带有负面效果）。
-- 机器类附魔适用于熔炉、烟熏炉、高炉、酿造台及兼容的其他模组机器。
-- 物品提示中的灰色附魔说明可通过配置 `showEnchantmentDescriptions` 关闭。
+使用方块附魔台给方块附魔：放入未附魔的方块物品与青金石，消耗经验抽取附魔，周围书架数量影响附魔等级。
+附魔方块放置后即生效并带有附魔光效，被破坏时掉回带附魔的方块物品。
+附魔分为常见附魔、宝藏附魔（不在附魔台出现）与诅咒附魔（带有负面效果）。
+机器类附魔适用于熔炉、烟熏炉、高炉、酿造台及兼容的其他模组机器。
+物品提示中的灰色附魔说明可通过配置 `showEnchantmentDescriptions` 关闭。
 
 ## 宝藏附魔
 不毁：附魔方块完全无法被破坏。
