@@ -3,6 +3,7 @@
     "block_enchantment:indestructible",
     "block_enchantment:glowless",
     "block_enchantment:phase",
-    "block_enchantment:rich_smelting"
+    "block_enchantment:rich_smelting",
+    "block_enchantment:phantom"
   ]
 }

@@ -52,6 +52,14 @@ public interface BECreativeModeTabs {
         addEnchantmentBook(parameters, output, BEEnchantments.SORTER);
         addEnchantmentBook(parameters, output, BEEnchantments.RETENTION);
 
+        // ==================== 诅咒 ====================
+        addEnchantmentBook(parameters, output, BEEnchantments.BOOBY_TRAP);
+        addEnchantmentBook(parameters, output, BEEnchantments.BLASTING);
+        addEnchantmentBook(parameters, output, BEEnchantments.COLLAPSE);
+        addEnchantmentBook(parameters, output, BEEnchantments.SCRAMBLE);
+        addEnchantmentBook(parameters, output, BEEnchantments.HUNGER);
+        addEnchantmentBook(parameters, output, BEEnchantments.TOLL);
+
         // ==================== 原版 ====================
         addEnchantmentBook(parameters, output, Enchantments.EFFICIENCY);
         addEnchantmentBook(parameters, output, Enchantments.UNBREAKING);

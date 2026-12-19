@@ -49,6 +49,20 @@ public interface BEEnchantments {
     /** 幻影：附魔方块对不持有当前方块的玩家不可见。 */
     ResourceKey<Enchantment> PHANTOM = key("phantom");
 
+    // ==================== 诅咒 ====================
+    /** 诡雷：靠近附魔方块后，触发 TNT 爆炸。 */
+    ResourceKey<Enchantment> BOOBY_TRAP = key("booby_trap");
+    /** 爆裂：破坏附魔方块后，触发 TNT 爆炸。 */
+    ResourceKey<Enchantment> BLASTING = key("blasting");
+    /** 崩解：破坏附魔方块后，对周围生物施加随机负面效果。 */
+    ResourceKey<Enchantment> COLLAPSE = key("collapse");
+    /** 乱序：破坏附魔方块后，使挖掘者随机传送。 */
+    ResourceKey<Enchantment> SCRAMBLE = key("scramble");
+    /** 饥饿：附魔方块会缓慢消耗附近玩家的饱食度。 */
+    ResourceKey<Enchantment> HUNGER = key("hunger");
+    /** 征税：玩家经过附魔方块时扣除少量经验值。 */
+    ResourceKey<Enchantment> TOLL = key("toll");
+
     static ResourceKey<Enchantment> key(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, BlockEnchantment.id(name));
     }

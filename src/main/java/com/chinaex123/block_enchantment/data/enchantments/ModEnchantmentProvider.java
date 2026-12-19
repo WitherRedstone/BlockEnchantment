@@ -60,6 +60,20 @@ public final class ModEnchantmentProvider {
                 coloredDescription(BEEnchantments.AUTO_EJECT, 0xFFAA00)));
         register(context, BEEnchantments.FRUGAL, BEEnchantmentBuilders.leveled(blocks, 3, 5, 10, 5, 50, 0, 8,
                 coloredDescription(BEEnchantments.FRUGAL, 0xFFAA00)));
+
+        // ==================== 诅咒 ====================
+        register(context, BEEnchantments.BOOBY_TRAP, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.BOOBY_TRAP, 0xFF5555)));
+        register(context, BEEnchantments.BLASTING, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.BLASTING, 0xFF5555)));
+        register(context, BEEnchantments.COLLAPSE, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.COLLAPSE, 0xFF5555)));
+        register(context, BEEnchantments.SCRAMBLE, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.SCRAMBLE, 0xFF5555)));
+        register(context, BEEnchantments.HUNGER, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.HUNGER, 0xFF5555)));
+        register(context, BEEnchantments.TOLL, BEEnchantmentBuilders.singleLevel(blocks, 1, 1, 20, 50, 16,
+                coloredDescription(BEEnchantments.TOLL, 0xFF5555)));
     }
 
     private static Component coloredDescription(ResourceKey<Enchantment> key, int rgb) {

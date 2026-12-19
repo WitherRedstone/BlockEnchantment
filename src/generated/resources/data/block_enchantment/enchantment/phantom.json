@@ -1,7 +1,7 @@
 {
   "anvil_cost": 12,
   "description": {
-    "color": "#55FFFF",
+    "color": "#FFAA00",
     "translate": "enchantment.block_enchantment.phantom"
   },
   "max_cost": {
@@ -18,5 +18,5 @@
     "mainhand"
   ],
   "supported_items": "#block_enchantment:enchantable_blocks",
-  "weight": 4
+  "weight": 3
 }

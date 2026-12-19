@@ -42,6 +42,18 @@
   "enchantment.block_enchantment.sorter.desc": "附魔方块容器只接收与左上角第一格相同类型的物品。",
   "enchantment.block_enchantment.retention": "锁存",
   "enchantment.block_enchantment.retention.desc": "附魔方块容器被破坏时，内部物品会保存在掉落的方块中。",
+  "enchantment.block_enchantment.booby_trap": "诡雷",
+  "enchantment.block_enchantment.booby_trap.desc": "靠近附魔方块后，触发 TNT 爆炸。",
+  "enchantment.block_enchantment.blasting": "爆裂",
+  "enchantment.block_enchantment.blasting.desc": "破坏附魔方块后，触发 TNT 爆炸。",
+  "enchantment.block_enchantment.collapse": "崩解",
+  "enchantment.block_enchantment.collapse.desc": "破坏附魔方块后，对周围生物施加随机负面效果。",
+  "enchantment.block_enchantment.scramble": "乱序",
+  "enchantment.block_enchantment.scramble.desc": "破坏附魔方块后，使挖掘者随机传送。",
+  "enchantment.block_enchantment.hunger": "饥饿",
+  "enchantment.block_enchantment.hunger.desc": "附魔方块会缓慢消耗附近玩家的饱食度。",
+  "enchantment.block_enchantment.toll": "征税",
+  "enchantment.block_enchantment.toll.desc": "玩家经过附魔方块时扣除少量经验值。",
   "container.block_enchantment.anvil.too_many_blocks": "超出数量：最多附魔 4 个方块",
   "death.attack.block_enchantment.thorns": "%1$s被荆棘方块刺死了"
 }

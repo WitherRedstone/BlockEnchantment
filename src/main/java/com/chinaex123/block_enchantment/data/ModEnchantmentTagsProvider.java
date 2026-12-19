@@ -6,7 +6,6 @@ import com.chinaex123.block_enchantment.init.BEEnchantments;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EnchantmentTagsProvider;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -22,10 +21,6 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
 
-        // ==================== 原版 ====================
-        /* 诅咒附魔 */
-        tag(EnchantmentTags.CURSE);
-
         // ==================== 模组 ====================
         tag(BEEnchantmentTags.TREASURE)
                 .add(BEEnchantments.INDESTRUCTIBLE)
@@ -33,6 +28,14 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.PHASE)
                 .add(BEEnchantments.RICH_SMELTING)
                 .add(BEEnchantments.PHANTOM);
+
+        tag(BEEnchantmentTags.CURSE)
+                .add(BEEnchantments.BOOBY_TRAP)
+                .add(BEEnchantments.BLASTING)
+                .add(BEEnchantments.COLLAPSE)
+                .add(BEEnchantments.SCRAMBLE)
+                .add(BEEnchantments.HUNGER)
+                .add(BEEnchantments.TOLL);
 
         tag(BEEnchantmentTags.BLOCK_ENCHANTABLE)
                 // ==================== 宝藏 ====================
@@ -56,6 +59,13 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 .add(BEEnchantments.MAGNET)
                 .add(BEEnchantments.SORTER)
                 .add(BEEnchantments.RETENTION)
+                // ==================== 诅咒 ====================
+                .add(BEEnchantments.BOOBY_TRAP)
+                .add(BEEnchantments.BLASTING)
+                .add(BEEnchantments.COLLAPSE)
+                .add(BEEnchantments.SCRAMBLE)
+                .add(BEEnchantments.HUNGER)
+                .add(BEEnchantments.TOLL)
                 // ==================== 原版 ====================
                 .add(Enchantments.EFFICIENCY)
                 .add(Enchantments.UNBREAKING)

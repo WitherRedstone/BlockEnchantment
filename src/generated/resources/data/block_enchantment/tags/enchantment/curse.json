@@ -1,0 +1,10 @@
+{
+  "values": [
+    "block_enchantment:booby_trap",
+    "block_enchantment:blasting",
+    "block_enchantment:collapse",
+    "block_enchantment:scramble",
+    "block_enchantment:hunger",
+    "block_enchantment:toll"
+  ]
+}

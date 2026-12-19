@@ -94,6 +94,9 @@ public final class BEBlockEvents {
         }
         BlockEnchantmentData.Entry entry = data.get(level, pos);
         if (entry != null) {
+            if (!event.isCanceled()) {
+                BECurseUtil.onBlockBroken(level, pos, player, event.getState().getBlock(), entry.enchantments());
+            }
             int thornsLevel = BEEnchantmentHelper.level(entry.enchantments(), Enchantments.THORNS);
             if (thornsLevel > 0) {
                 BEBlockEffectUtil.hurtWithThorns(level, player, thornsLevel);
@@ -214,6 +217,7 @@ public final class BEBlockEvents {
             BlockEnchantmentData.prunePendingTransfers(level);
             BESolarChargeUtil.tick(level);
             BESymbiosisUtil.tick(level);
+            BECurseUtil.tick(level);
         }
     }
 

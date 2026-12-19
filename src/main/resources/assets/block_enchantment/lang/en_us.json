@@ -40,6 +40,18 @@
   "enchantment.block_enchantment.sorter.desc": "Enchanted block containers only accept items matching the top-left slot.",
   "enchantment.block_enchantment.retention": "Retention",
   "enchantment.block_enchantment.retention.desc": "Items inside an enchanted block container are kept in its dropped item when broken.",
+  "enchantment.block_enchantment.booby_trap": "Booby Trap",
+  "enchantment.block_enchantment.booby_trap.desc": "Approaching the enchanted block triggers a TNT explosion.",
+  "enchantment.block_enchantment.blasting": "Blasting",
+  "enchantment.block_enchantment.blasting.desc": "Breaking the enchanted block triggers a TNT explosion.",
+  "enchantment.block_enchantment.collapse": "Collapse",
+  "enchantment.block_enchantment.collapse.desc": "Breaking the enchanted block applies a random harmful effect to nearby creatures.",
+  "enchantment.block_enchantment.scramble": "Scramble",
+  "enchantment.block_enchantment.scramble.desc": "Breaking the enchanted block randomly teleports the miner.",
+  "enchantment.block_enchantment.hunger": "Hunger",
+  "enchantment.block_enchantment.hunger.desc": "The enchanted block slowly drains the hunger of nearby players.",
+  "enchantment.block_enchantment.toll": "Toll",
+  "enchantment.block_enchantment.toll.desc": "Passing by the enchanted block deducts a small amount of experience from players.",
   "container.block_enchantment.anvil.too_many_blocks": "Too many blocks: up to 4 can be enchanted",
   "death.attack.block_enchantment.thorns": "%1$s was pricked to death by a thorny block"
 }
