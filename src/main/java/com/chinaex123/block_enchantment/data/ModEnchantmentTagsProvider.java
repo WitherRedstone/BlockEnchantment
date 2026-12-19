@@ -42,6 +42,10 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
                 // ==================== 常见 ====================
                 .add(BEEnchantments.FIREPROOF)
                 .add(BEEnchantments.BLAST_WARD)
+                .add(BEEnchantments.TRIPLE_BLAST)
+                .add(BEEnchantments.CONSERVATION)
+                .add(BEEnchantments.SOLAR_CHARGE)
+                .add(BEEnchantments.SYMBIOSIS)
                 .add(BEEnchantments.BOUNTY)
                 .add(BEEnchantments.AUTO_EJECT)
                 .add(BEEnchantments.FRUGAL)

@@ -11,22 +11,24 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public final class BlockEnchantmentData extends SavedData {
     private static final String DATA_NAME = BlockEnchantment.MODID + "_blocks";
     private static final String BLOCKS_TAG = "blocks";
     private static final String BLOCK_TAG = "block";
     private static final String ENCHANTMENTS_TAG = "enchantments";
+    private static final long PENDING_TRANSFER_TTL = 2L;
+
+    private static final Map<ServerLevel, Map<Long, PendingTransfer>> PENDING_TRANSFERS = new WeakHashMap<>();
 
     private final Map<BlockPos, Entry> entries = new HashMap<>();
 
@@ -42,7 +44,12 @@ public final class BlockEnchantmentData extends SavedData {
         if (entry == null) {
             return null;
         }
-        if (level.getBlockState(pos).getBlock() != entry.block()) {
+        Block currentBlock = level.getBlockState(pos).getBlock();
+        if (currentBlock != entry.block()) {
+            Entry transferred = transferSoilEnchantments(level, pos, entry, currentBlock);
+            if (transferred != null) {
+                return transferred;
+            }
             this.entries.remove(pos);
             this.setDirty();
             BENetwork.sendGlowUpdate(level, pos, false);
@@ -51,6 +58,73 @@ public final class BlockEnchantmentData extends SavedData {
             return null;
         }
         return entry;
+    }
+
+    private Entry transferSoilEnchantments(ServerLevel level, BlockPos pos, Entry entry, Block currentBlock) {
+        if (!inheritsSoilEnchantments(entry.block(), currentBlock)) {
+            return null;
+        }
+        Entry transferred = new Entry(currentBlock, entry.enchantments());
+        this.entries.put(pos, transferred);
+        this.setDirty();
+        BENetwork.sendGlowUpdate(level, pos, isGlowing(transferred.enchantments()));
+        BENetwork.sendEffectUpdate(level, pos, BEEffects.flags(transferred.enchantments()));
+        refreshLight(level, pos, entry, transferred);
+        return transferred;
+    }
+
+    private static boolean inheritsSoilEnchantments(Block previous, Block next) {
+        if (previous == next) {
+            return false;
+        }
+        return isSoilBlock(previous) && isSoilBlock(next);
+    }
+
+    private static boolean isSoilBlock(Block block) {
+        return block.defaultBlockState().is(BlockTags.DIRT)
+                || block == Blocks.FARMLAND
+                || block == Blocks.DIRT_PATH
+                || block == Blocks.GRASS_BLOCK
+                || block == Blocks.COARSE_DIRT
+                || block == Blocks.DIRT
+                || block == Blocks.ROOTED_DIRT
+                || block instanceof FarmBlock
+                || block instanceof GrassBlock
+                || block instanceof DirtPathBlock;
+    }
+
+    public static void queueTransfer(ServerLevel level, BlockPos pos, Block targetBlock, ItemEnchantments enchantments) {
+        PENDING_TRANSFERS.computeIfAbsent(level, ignored -> new HashMap<>())
+                .put(pos.asLong(), new PendingTransfer(targetBlock, enchantments, level.getGameTime()));
+    }
+
+    public static void applyPendingTransfer(ServerLevel level, BlockPos pos, BlockState newState) {
+        Map<Long, PendingTransfer> pending = PENDING_TRANSFERS.get(level);
+        if (pending == null) {
+            return;
+        }
+        PendingTransfer transfer = pending.remove(pos.asLong());
+        if (transfer == null || newState.getBlock() != transfer.targetBlock()) {
+            return;
+        }
+        BlockEnchantmentData data = get(level);
+        Entry existing = data.peek(pos);
+        if (existing != null && existing.block() == transfer.targetBlock()) {
+            return;
+        }
+        data.put(level, pos, transfer.targetBlock(), transfer.enchantments());
+    }
+
+    public static void prunePendingTransfers(ServerLevel level) {
+        Map<Long, PendingTransfer> pending = PENDING_TRANSFERS.get(level);
+        if (pending == null) {
+            return;
+        }
+        long now = level.getGameTime();
+        pending.values().removeIf(transfer -> now - transfer.gameTime() > PENDING_TRANSFER_TTL);
+        if (pending.isEmpty()) {
+            PENDING_TRANSFERS.remove(level);
+        }
     }
 
     public Entry peek(BlockPos pos) {
@@ -87,19 +161,31 @@ public final class BlockEnchantmentData extends SavedData {
 
     public Set<BlockPos> glowingPositions(ServerLevel level) {
         Set<BlockPos> positions = new HashSet<>();
-        this.entries.entrySet().removeIf(entry -> {
-            if (level.getBlockState(entry.getKey()).getBlock() != entry.getValue().block()) {
-                this.setDirty();
-                BENetwork.sendGlowUpdate(level, entry.getKey(), false);
-                BENetwork.sendEffectUpdate(level, entry.getKey(), 0);
-                refreshLight(level, entry.getKey(), entry.getValue(), null);
-                return true;
+        Iterator<Map.Entry<BlockPos, Entry>> iterator = this.entries.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<BlockPos, Entry> mapEntry = iterator.next();
+            BlockPos pos = mapEntry.getKey();
+            Entry entry = mapEntry.getValue();
+            Block currentBlock = level.getBlockState(pos).getBlock();
+            if (currentBlock != entry.block()) {
+                Entry transferred = inheritsSoilEnchantments(entry.block(), currentBlock)
+                        ? new Entry(currentBlock, entry.enchantments())
+                        : null;
+                if (transferred != null) {
+                    mapEntry.setValue(transferred);
+                    this.setDirty();
+                    entry = transferred;
+                } else {
+                    iterator.remove();
+                    this.setDirty();
+                    BENetwork.sendGlowUpdate(level, pos, false);
+                    BENetwork.sendEffectUpdate(level, pos, 0);
+                    refreshLight(level, pos, entry, null);
+                    continue;
+                }
             }
-            return false;
-        });
-        for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
-            if (isGlowing(entry.getValue().enchantments())) {
-                positions.add(entry.getKey());
+            if (isGlowing(entry.enchantments())) {
+                positions.add(pos);
             }
         }
         return positions;
@@ -200,5 +286,8 @@ public final class BlockEnchantmentData extends SavedData {
     }
 
     public record Entry(Block block, ItemEnchantments enchantments) {
+    }
+
+    private record PendingTransfer(Block targetBlock, ItemEnchantments enchantments, long gameTime) {
     }
 }

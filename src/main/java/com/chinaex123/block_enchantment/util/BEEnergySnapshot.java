@@ -89,6 +89,32 @@ public final class BEEnergySnapshot {
         }
     }
 
+    public static int charge(ServerLevel level, BlockPos pos, int amount) {
+        if (amount <= 0) {
+            return 0;
+        }
+        IEnergyStorage storage = findReceivableStorage(level, pos);
+        if (storage == null) {
+            return 0;
+        }
+        return storage.receiveEnergy(amount, false);
+    }
+
+    @Nullable
+    private static IEnergyStorage findReceivableStorage(ServerLevel level, BlockPos pos) {
+        IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, null);
+        if (storage != null && storage.canReceive()) {
+            return storage;
+        }
+        for (Direction direction : Direction.values()) {
+            storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, direction);
+            if (storage != null && storage.canReceive()) {
+                return storage;
+            }
+        }
+        return null;
+    }
+
     @Nullable
     private static IEnergyStorage findEnergyStorage(ServerLevel level, BlockPos pos) {
         IEnergyStorage fallback = null;

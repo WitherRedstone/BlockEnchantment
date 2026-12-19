@@ -5,10 +5,7 @@ import com.chinaex123.block_enchantment.enchantment.BEEnchantmentHelper;
 import com.chinaex123.block_enchantment.enchantment.BlockEnchantmentData;
 import com.chinaex123.block_enchantment.init.BEEnchantments;
 import com.chinaex123.block_enchantment.network.BENetwork;
-import com.chinaex123.block_enchantment.util.BEBlockEffectUtil;
-import com.chinaex123.block_enchantment.util.BEEnchantmentUtil;
-import com.chinaex123.block_enchantment.util.BEMagnetUtil;
-import com.chinaex123.block_enchantment.util.BERetentionUtil;
+import com.chinaex123.block_enchantment.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -21,8 +18,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -182,11 +181,39 @@ public final class BEBlockEvents {
         data.remove(level, pos);
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBlockToolModification(BlockEvent.BlockToolModificationEvent event) {
+        if (event.isSimulated() || event.isCanceled()) {
+            return;
+        }
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockState original = event.getState();
+        BlockState target = event.getFinalState();
+        if (target == null || target.getBlock() == original.getBlock()) {
+            target = original.getBlock().getToolModifiedState(
+                    original, event.getContext(), event.getItemAbility(), true);
+        }
+        if (target == null || target.getBlock() == original.getBlock()) {
+            return;
+        }
+        BlockEnchantmentData data = BlockEnchantmentData.get(level);
+        BlockEnchantmentData.Entry entry = data.peek(event.getPos());
+        if (entry == null || entry.block() != original.getBlock()) {
+            return;
+        }
+        BlockEnchantmentData.queueTransfer(level, event.getPos(), target.getBlock(), entry.enchantments());
+    }
+
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
             BEMagnetUtil.tick(level);
             BERetentionUtil.prune(level);
+            BlockEnchantmentData.prunePendingTransfers(level);
+            BESolarChargeUtil.tick(level);
+            BESymbiosisUtil.tick(level);
         }
     }
 
@@ -200,6 +227,9 @@ public final class BEBlockEvents {
                 data.hasEnchantment(level, pos, BEEnchantments.INDESTRUCTIBLE)
                         || data.hasEnchantment(level, pos, BEEnchantments.BLAST_WARD));
         for (BlockPos pos : event.getAffectedBlocks()) {
+            if (level.getBlockState(pos).getBlock() instanceof TntBlock) {
+                continue;
+            }
             data.remove(level, pos);
         }
     }

@@ -12,6 +12,14 @@ public interface BEEnchantments {
     ResourceKey<Enchantment> FIREPROOF = key("fireproof");
     /** 抗爆：附魔方块不会被爆炸破坏。 */
     ResourceKey<Enchantment> BLAST_WARD = key("blast_ward");
+    /** 三倍爆破：附魔 TNT 的爆炸半径变为三倍。 */
+    ResourceKey<Enchantment> TRIPLE_BLAST = key("triple_blast");
+    /** 存料：附魔方块使用的资源有概率不被消耗。 */
+    ResourceKey<Enchantment> CONSERVATION = key("conservation");
+    /** 日充：附魔方块可利用太阳能充能或运转。 */
+    ResourceKey<Enchantment> SOLAR_CHARGE = key("solar_charge");
+    /** 共生：在附魔方块上种植作物时，不定时触发骨粉效果。 */
+    ResourceKey<Enchantment> SYMBIOSIS = key("symbiosis");
     /** 自明：附魔方块会发出最高等级的光。 */
     ResourceKey<Enchantment> SELFLIGHT = key("selflight");
     /** 自输出：附魔方块产物自动弹出到相邻容器。 */

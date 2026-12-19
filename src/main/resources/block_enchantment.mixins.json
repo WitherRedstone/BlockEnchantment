@@ -17,6 +17,8 @@
     "DamageSourceMixin",
     "ContainersMixin",
     "HopperBlockEntityMixin",
+    "TntBlockMixin",
+    "PrimedTntMixin",
     "AbstractFurnaceBlockEntityMixin",
     "BrewingStandBlockEntityMixin"
   ],

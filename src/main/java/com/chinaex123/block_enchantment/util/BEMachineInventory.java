@@ -130,6 +130,64 @@ public final class BEMachineInventory {
         return changed;
     }
 
+    public boolean applyConservation(ServerLevel level, BlockPos pos, float chance) {
+        if (chance <= 0.0F) {
+            return false;
+        }
+        boolean changed = false;
+        for (int slot = 0; slot < this.size; slot++) {
+            ItemStack old = this.before[slot];
+            if (old == null || old.isEmpty() || this.isOutputSlot(slot, old)) {
+                continue;
+            }
+            ItemStack after = this.current(slot);
+            int consumed;
+            if (after.isEmpty()) {
+                consumed = old.getCount();
+            } else if (ItemStack.isSameItemSameComponents(old, after)) {
+                consumed = old.getCount() - after.getCount();
+            } else {
+                continue;
+            }
+            if (consumed <= 0) {
+                continue;
+            }
+            int saved = 0;
+            for (int i = 0; i < consumed; i++) {
+                if (level.random.nextFloat() < chance) {
+                    saved++;
+                }
+            }
+            if (saved <= 0) {
+                continue;
+            }
+            if (after.isEmpty()) {
+                this.restoreSlot(level, pos, slot, old.copyWithCount(saved));
+            } else {
+                ItemStack restored = after.copy();
+                restored.grow(saved);
+                this.restoreSlot(level, pos, slot, restored);
+            }
+            changed = true;
+        }
+        return changed;
+    }
+
+    private void restoreSlot(ServerLevel level, BlockPos pos, int slot, ItemStack stack) {
+        if (this.container != null) {
+            this.container.setItem(slot, stack);
+            return;
+        }
+        if (this.handler instanceof IItemHandlerModifiable modifiable) {
+            modifiable.setStackInSlot(slot, stack);
+            return;
+        }
+        ItemStack remainder = this.handler.insertItem(slot, stack, false);
+        if (!remainder.isEmpty()) {
+            drop(level, pos, remainder.copyWithCount(1), remainder.getCount());
+        }
+    }
+
     public boolean eject(ServerLevel level, BlockPos pos) {
         boolean changed = false;
         for (int slot = 0; slot < this.size; slot++) {

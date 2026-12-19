@@ -34,6 +34,14 @@ public final class ModEnchantmentProvider {
                 coloredDescription(BEEnchantments.FIREPROOF, 0xFFFF55)));
         register(context, BEEnchantments.BLAST_WARD, BEEnchantmentBuilders.singleLevel(blocks, 8, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.BLAST_WARD, 0xFFFF55)));
+        register(context, BEEnchantments.TRIPLE_BLAST, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.TRIPLE_BLAST, 0xFFAA00)));
+        register(context, BEEnchantments.CONSERVATION, BEEnchantmentBuilders.leveled(blocks, 6, 5, 10, 5, 50, 0, 8,
+                coloredDescription(BEEnchantments.CONSERVATION, 0xFF55FF)));
+        register(context, BEEnchantments.SOLAR_CHARGE, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 8, 50, 8,
+                coloredDescription(BEEnchantments.SOLAR_CHARGE, 0xFFAA00)));
+        register(context, BEEnchantments.SYMBIOSIS, BEEnchantmentBuilders.leveled(blocks, 5, 4, 10, 5, 50, 0, 8,
+                coloredDescription(BEEnchantments.SYMBIOSIS, 0x55FF55)));
         register(context, BEEnchantments.SELFLIGHT, BEEnchantmentBuilders.singleLevel(blocks, 6, 1, 8, 50, 8,
                 coloredDescription(BEEnchantments.SELFLIGHT, 0xFF55FF)));
         register(context, BEEnchantments.AUTO_EJECT, BEEnchantmentBuilders.singleLevel(blocks, 3, 1, 10, 50, 12,

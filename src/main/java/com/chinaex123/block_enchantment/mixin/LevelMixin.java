@@ -36,6 +36,17 @@ public abstract class LevelMixin {
 
     @Inject(
             method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
+            at = @At("RETURN")
+    )
+    private void BE$applyPendingBlockTransfer(BlockPos pos, BlockState state, int flags, int recursionLeft,
+                                              CallbackInfoReturnable<Boolean> cir) {
+        if ((Object) this instanceof ServerLevel level && cir.getReturnValue()) {
+            BlockEnchantmentData.applyPendingTransfer(level, pos, state);
+        }
+    }
+
+    @Inject(
+            method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
             at = @At("HEAD"),
             cancellable = true
     )

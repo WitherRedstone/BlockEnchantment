@@ -1,7 +1,7 @@
 {
   "anvil_cost": 8,
   "description": {
-    "color": "#FFAA00",
+    "color": "#FF55FF",
     "translate": "enchantment.block_enchantment.bounty"
   },
   "max_cost": {
@@ -18,5 +18,5 @@
     "mainhand"
   ],
   "supported_items": "#block_enchantment:enchantable_blocks",
-  "weight": 3
+  "weight": 6
 }

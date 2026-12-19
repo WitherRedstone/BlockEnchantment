@@ -1,7 +1,7 @@
 {
   "anvil_cost": 8,
   "description": {
-    "color": "#FF55FF",
+    "color": "#FFFF55",
     "translate": "enchantment.block_enchantment.blast_ward"
   },
   "max_cost": {
@@ -18,5 +18,5 @@
     "mainhand"
   ],
   "supported_items": "#block_enchantment:enchantable_blocks",
-  "weight": 6
+  "weight": 8
 }

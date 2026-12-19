@@ -8,6 +8,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.level.block.entity.CrafterBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -24,7 +27,13 @@ public final class BEMachineEffects {
 
     public static final float EFFICIENCY_SPEED_PER_LEVEL = 0.20F;
 
+    public static final float CONSERVATION_CHANCE_PER_LEVEL = 0.05F;
+    public static final int SOLAR_FURNACE_BURN_TIME = 20;
+    public static final int SOLAR_CHARGE_FE_PER_TICK = 10;
+    public static final int SOLAR_SPEED_DIVISOR = 2;
+
     private static final Map<BlockEntity, Float> TICK_PROGRESS = new WeakHashMap<>();
+    private static boolean solarTickActive;
 
     public static float frugalReduction(int level) {
         return level <= 0
@@ -46,6 +55,26 @@ public final class BEMachineEffects {
         return level <= 0 ? 0.0F : Math.min(1.0F, EFFICIENCY_SPEED_PER_LEVEL * level);
     }
 
+    public static float conservationChance(int level) {
+        return level <= 0 ? 0.0F : Math.min(1.0F, CONSERVATION_CHANCE_PER_LEVEL * level);
+    }
+
+    public static boolean isSolarActive(ServerLevel level, BlockPos pos) {
+        return level.dimensionType().hasSkyLight()
+                && isDaytime(level)
+                && level.canSeeSky(pos.above());
+    }
+
+    public static boolean isSolarTickActive() {
+        return solarTickActive;
+    }
+
+    private static boolean isConservationExcluded(BlockEntity blockEntity) {
+        return blockEntity instanceof HopperBlockEntity
+                || blockEntity instanceof CampfireBlockEntity
+                || blockEntity instanceof CrafterBlockEntity;
+    }
+
     public static void tickWithEnchantments(ServerLevel level, BlockPos pos, Runnable tick) {
         BlockEnchantmentData.Entry entry = BlockEnchantmentData.get(level).get(level, pos);
         if (entry == null) {
@@ -59,8 +88,11 @@ public final class BEMachineEffects {
         int frugalLevel = BEEnchantmentHelper.level(enchantments, BEEnchantments.FRUGAL);
         int daystrideLevel = BEEnchantmentHelper.level(enchantments, BEEnchantments.DAYSTRIDE);
         int efficiencyLevel = BEEnchantmentHelper.level(enchantments, Enchantments.EFFICIENCY);
+        int conservationLevel = BEEnchantmentHelper.level(enchantments, BEEnchantments.CONSERVATION);
+        boolean hasSolarCharge = BEEnchantmentHelper.has(enchantments, BEEnchantments.SOLAR_CHARGE);
         if (bountyLevel <= 0 && richLevel <= 0 && !autoEject
-                && frugalLevel <= 0 && daystrideLevel <= 0 && efficiencyLevel <= 0) {
+                && frugalLevel <= 0 && daystrideLevel <= 0 && efficiencyLevel <= 0
+                && conservationLevel <= 0 && !hasSolarCharge) {
             tick.run();
             return;
         }
@@ -70,15 +102,21 @@ public final class BEMachineEffects {
             return;
         }
 
-        boolean needsInventory = bountyLevel > 0 || richLevel > 0 || autoEject;
+        boolean solarActive = hasSolarCharge && isSolarActive(level, pos);
+        if (solarActive && isSolarSkipTick(level)) {
+            return;
+        }
+        boolean conservation = conservationLevel > 0 && !isConservationExcluded(blockEntity);
+        boolean needsInventory = bountyLevel > 0 || richLevel > 0 || autoEject || conservation;
         BEMachineInventory inventory = needsInventory
                 ? BEMachineInventory.of(level, pos, blockEntity)
                 : null;
-        if (inventory != null && (bountyLevel > 0 || richLevel > 0)) {
+        if (inventory != null && (bountyLevel > 0 || richLevel > 0 || conservation)) {
             inventory.capture();
         }
-        BEEnergySnapshot energy = frugalLevel > 0 ? BEEnergySnapshot.capture(level, pos) : null;
-        if (frugalLevel <= 0) {
+        boolean trackEnergy = frugalLevel > 0 || solarActive;
+        BEEnergySnapshot energy = trackEnergy ? BEEnergySnapshot.capture(level, pos) : null;
+        if (!trackEnergy) {
             BEEnergySnapshot.clear(blockEntity);
         }
 
@@ -96,9 +134,15 @@ public final class BEMachineEffects {
             TICK_PROGRESS.remove(blockEntity);
         }
 
-        tick.run();
-        for (int i = 0; i < extraTicks && !blockEntity.isRemoved(); i++) {
+        boolean previousSolar = solarTickActive;
+        solarTickActive = solarActive;
+        try {
             tick.run();
+            for (int i = 0; i < extraTicks && !blockEntity.isRemoved(); i++) {
+                tick.run();
+            }
+        } finally {
+            solarTickActive = previousSolar;
         }
 
         if (blockEntity.isRemoved()) {
@@ -107,12 +151,16 @@ public final class BEMachineEffects {
             return;
         }
         if (energy != null) {
-            energy.refund(blockEntity, frugalReduction(frugalLevel));
+            float reduction = solarActive ? 1.0F : frugalReduction(frugalLevel);
+            energy.refund(blockEntity, reduction);
         }
         if (inventory != null) {
             boolean changed = false;
+            if (conservation) {
+                changed = inventory.applyConservation(level, pos, conservationChance(conservationLevel));
+            }
             if (bountyLevel > 0 || richLevel > 0) {
-                changed = inventory.applyBonuses(level, pos, bountyLevel, richLevel);
+                changed |= inventory.applyBonuses(level, pos, bountyLevel, richLevel);
             }
             if (autoEject) {
                 changed |= inventory.eject(level, pos);
@@ -144,5 +192,9 @@ public final class BEMachineEffects {
             return false;
         }
         return Math.floorMod(level.getDayTime(), 24000L) < 12000L;
+    }
+
+    private static boolean isSolarSkipTick(ServerLevel level) {
+        return Math.floorMod(level.getGameTime(), SOLAR_SPEED_DIVISOR) != 0L;
     }
 }

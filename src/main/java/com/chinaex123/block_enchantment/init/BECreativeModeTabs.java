@@ -38,6 +38,10 @@ public interface BECreativeModeTabs {
         // ==================== 常见 ====================
         addEnchantmentBook(parameters, output, BEEnchantments.FIREPROOF);
         addEnchantmentBook(parameters, output, BEEnchantments.BLAST_WARD);
+        addEnchantmentBook(parameters, output, BEEnchantments.TRIPLE_BLAST);
+        addEnchantmentBook(parameters, output, BEEnchantments.CONSERVATION);
+        addEnchantmentBook(parameters, output, BEEnchantments.SOLAR_CHARGE);
+        addEnchantmentBook(parameters, output, BEEnchantments.SYMBIOSIS);
         addEnchantmentBook(parameters, output, BEEnchantments.SELFLIGHT);
         addEnchantmentBook(parameters, output, BEEnchantments.BOUNTY);
         addEnchantmentBook(parameters, output, BEEnchantments.AUTO_EJECT);
