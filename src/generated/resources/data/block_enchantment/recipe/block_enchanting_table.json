@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:enchanting_table"
+    },
+    "B": {
+      "tag": "c:ingots/netherite"
+    },
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "block_enchantment:block_enchanting_table"
+  }
+}
